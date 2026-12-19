@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMax — Movie Ticket Booking System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cinema: {
+                            950: '#07090e',
+                            900: '#0c1017',
+                            800: '#131924',
+                            700: '#1c2536',
+                            600: '#2a364d',
+                            amber: '#f59e0b',
+                            gold: '#fbbf24',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #07090e;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Curved Theater Screen Effect */
+        .cinema-screen {
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.35) 0%, rgba(251, 191, 36, 0.05) 60%, transparent 100%);
+            border-top: 3px solid #fbbf24;
+            border-radius: 50% 50% 0 0 / 24px 24px 0 0;
+            box-shadow: 0 -10px 30px rgba(251, 191, 36, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c1017;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a364d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Seat Styles */
+        .seat-btn {
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .seat-btn:not(:disabled):hover {
+            transform: scale(1.1);
+        }
+        .seat-btn:not(:disabled):active {
+            transform: scale(0.95);
+        }
+
+        /* Tab Fade Animation */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ticket Perforation Effect */
+        .ticket-divider {
+            position: relative;
+            border-top: 2px dashed #334155;
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #07090e;
+        }
+        .ticket-divider::before { left: -25px; }
+        .ticket-divider::after { right: -25px; }
+
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-ticket-area, #printable-ticket-area * {
+                visibility: visible;
+            }
+            #printable-ticket-area {
+                position: fixed;
+                left: 50%;
+                top: 20px;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 480px;
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 2px solid #000 !important;
+                box-shadow: none !important;
+            }
+            #printable-ticket-area .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-cinema-800 border border-cinema-600 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                    <i id="confirm-icon" class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-white">Confirm Action</h3>
+            </div>
+            <p id="confirm-message" class="text-slate-300 text-sm mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl bg-cinema-700 hover:bg-cinema-600 text-slate-200 text-sm font-medium transition">
+                    Cancel
+                </button>
+                <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-cinema-900/90 backdrop-blur-md border-b border-cinema-700/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-cinema-950">
+                        <i class="fa-solid fa-film text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                            CineMax <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">CBP Edition</span>
+                        </h1>
+                        <p class="text-xs text-slate-400">Movie Ticket Booking System • Persistent Storage (<code class="text-amber-400/80">bookings.dat</code>)</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex flex-wrap gap-1.5 bg-cinema-950/70 p-1.5 rounded-xl border border-cinema-700/70" aria-label="Main navigation">
+                    <button data-tab="book" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-amber-500 text-cinema-950 shadow-sm">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Book Tickets</span>
+                    </button>
+                    <button data-tab="find" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-cinema-800">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Find Ticket</span>
+                    </button>
+                    <button data-tab="cancel" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-cinema-800">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>Cancel Booking</span>
+                    </button>
+                    <button data-tab="admin" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-cinema-800">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Admin Report</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== TAB 1: BOOK TICKETS ==================== -->
+        <section id="tab-book" class="tab-panel space-y-6">
+            <!-- Show Selector -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">1</span>
+                        Select a Show <span class="text-xs font-normal text-slate-400">(6 Shows: 3 Movies × 2 Timings)</span>
+                    </h2>
+                </div>
+                <div id="shows-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Seat Selection + Checkout Sidebar -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Left: 8x10 Seat Grid -->
+                <div class="xl:col-span-8 bg-cinema-900 border border-cinema-700/80 rounded-2xl p-4 sm:p-6 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">2</span>
+                                Choose Your Seats
+                            </h2>
+                            <p id="active-show-subtitle" class="text-xs text-slate-400 mt-0.5 ml-8"></p>
+                        </div>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-cinema-800 border border-cinema-600 text-slate-300">
+                            Max 10 seats / booking
+                        </span>
+                    </div>
+
+                    <!-- Theater Screen -->
+                    <div class="max-w-lg mx-auto mb-8 px-4">
+                        <div class="cinema-screen h-8 flex items-end justify-center pb-1">
+                            <span class="text-[11px] font-semibold tracking-[0.25em] text-amber-300/90 uppercase">All Eyes This Way — Screen</span>
+                        </div>
+                    </div>
+
+                    <!-- Seat Grid Scroll Wrapper for Small Mobile -->
+                    <div class="overflow-x-auto pb-2">
+                        <div id="seat-grid-container" class="min-w-[520px] max-w-2xl mx-auto space-y-2.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="mt-7 pt-5 border-t border-cinema-700/70 flex flex-wrap justify-center gap-x-5 gap-y-2.5 text-xs text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-cinema-800 border border-slate-400/70 inline-block"></span>
+                            <span>Silver (A–C) • ₹150</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-cinema-800 border border-amber-400/70 inline-block"></span>
+                            <span>Gold (D–F) • ₹200</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-cinema-800 border border-purple-400/80 inline-block"></span>
+                            <span>Platinum (G–H) • ₹300</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-amber-500 border border-amber-300 shadow-sm shadow-amber-500/40 inline-block"></span>
+                            <span class="font-medium text-amber-300">Selected</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-red-900/50 border border-red-500/50 inline-flex items-center justify-center text-red-400 text-[10px]">
+                                <i class="fa-solid fa-xmark"></i>
+                            </span>
+                            <span class="text-red-300/90">Booked</span>
+                        </div>
+                    </div>
+
+                    <!-- Optional Manual Seat Entry -->
+                    <div class="mt-6 pt-5 border-t border-cinema-700/70">
+                        <label for="manual-seat-input" class="block text-xs font-medium text-slate-300 mb-2">
+                            <i class="fa-solid fa-keyboard text-amber-400 mr-1.5"></i>
+                            Optional: Quick Seat Entry (comma-separated, e.g., <code class="text-amber-300">A1, D5, H10</code>)
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="manual-seat-input" placeholder="e.g. A1, A2, G4" class="flex-1 bg-cinema-950 border border-cinema-600 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 uppercase">
+                            <button id="apply-manual-seats-btn" class="px-4 py-2 rounded-xl bg-cinema-700 hover:bg-cinema-600 text-white text-sm font-medium transition whitespace-nowrap">
+                                Apply Seats
+                            </button>
+                        </div>
+                        <p id="manual-seat-error" class="text-xs text-red-400 mt-1.5 hidden"></p>
+                    </div>
+                </div>
+
+                <!-- Right: Customer Details & Live Bill -->
+                <div class="xl:col-span-4 space-y-5">
+                    <form id="booking-form" class="bg-cinema-900 border border-cinema-700/80 rounded-2xl p-5 shadow-xl space-y-5" novalidate>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">3</span>
+                            Booking Summary
+                        </h2>
+
+                        <!-- Selected Seats Display -->
+                        <div class="bg-cinema-950/80 border border-cinema-700 rounded-xl p-3.5">
+                            <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                                <span>Selected Seats</span>
+                                <span id="selected-count-badge" class="font-semibold text-amber-400">0 / 10</span>
+                            </div>
+                            <div id="selected-seats-chips" class="flex flex-wrap gap-1.5 min-h-[28px] items-center">
+                                <span class="text-xs text-slate-500 italic">Click seats on the grid to select...</span>
+                            </div>
+                        </div>
+
+                        <!-- Customer Details -->
+                        <div class="space-y-3.5">
+                            <div>
+                                <label for="customer-name" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name <span class="text-red-400">*</span></label>
+                                <input type="text" id="customer-name" placeholder="Enter your full name" class="w-full bg-cinema-950 border border-cinema-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500">
+                                <p id="name-error" class="text-xs text-red-400 mt-1 hidden"></p>
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-xs font-medium text-slate-300 mb-1.5">Phone Number (10 digits) <span class="text-red-400">*</span></label>
+                                <input type="tel" id="customer-phone" maxlength="10" placeholder="e.g. 9876543210" class="w-full bg-cinema-950 border border-cinema-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500">
+                                <p id="phone-error" class="text-xs text-red-400 mt-1 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Price Breakdown -->
+                        <div class="border-t border-cinema-700/80 pt-4 space-y-2 text-sm">
+                            <div class="flex justify-between text-slate-400">
+                                <span>Base Price</span>
+                                <span id="bill-base" class="font-medium text-slate-200">₹0.00</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>GST (18%)</span>
+                                <span id="bill-gst" class="font-medium text-slate-200">₹0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-cinema-700/60">
+                                <span class="font-bold text-white">Grand Total</span>
+                                <span id="bill-total" class="text-xl font-extrabold text-amber-400">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <p id="booking-seat-error" class="text-xs text-red-400 hidden"></p>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-cinema-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            Confirm & Book Tickets
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Printable Ticket Receipt (shown after booking) -->
+            <div id="latest-ticket-container" class="hidden max-w-lg mx-auto mt-8">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: FIND TICKET ==================== -->
+        <section id="tab-find" class="tab-panel hidden space-y-6">
+            <div class="max-w-2xl mx-auto bg-cinema-900 border border-cinema-700/80 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-amber-400"></i>
+                    Find Your Ticket
+                </h2>
+                <p class="text-xs text-slate-400 mb-5">Search by Booking ID (e.g., <code class="text-amber-300">BK1001</code>) or your 10-digit phone number.</p>
+
+                <form id="find-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="find-query" placeholder="Enter Booking ID or 10-digit Phone Number" class="flex-1 bg-cinema-950 border border-cinema-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-cinema-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-search"></i>
+                        Search
+                    </button>
+                </form>
+            </div>
+
+            <div id="find-results" class="max-w-3xl mx-auto space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CANCEL BOOKING ==================== -->
+        <section id="tab-cancel" class="tab-panel hidden space-y-6">
+            <div class="max-w-xl mx-auto bg-cinema-900 border border-cinema-700/80 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-ban text-red-400"></i>
+                    Cancel Booking
+                </h2>
+                <p class="text-xs text-slate-400 mb-5">A <span class="text-amber-300 font-semibold">10% cancellation charge</span> applies to the total amount paid. Freed seats immediately return to the show grid.</p>
+
+                <form id="cancel-lookup-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="cancel-id-input" placeholder="Enter Booking ID (e.g. BK1001)" class="flex-1 bg-cinema-950 border border-cinema-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 uppercase">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-cinema-700 hover:bg-cinema-600 text-white font-semibold text-sm transition">
+                        Look Up
+                    </button>
+                </form>
+            </div>
+
+            <div id="cancel-preview-container" class="max-w-xl mx-auto">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: ADMIN REPORT ==================== -->
+        <section id="tab-admin" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-amber-400"></i>
+                        Admin Sales & Occupancy Report
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Live summary generated from <code class="text-amber-300">bookings.dat</code> (browser localStorage)</p>
+                </div>
+                <button id="reset-data-btn" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 text-xs font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-trash-can"></i>
+                    Reset All Bookings
+                </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div id="admin-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Per-Show Report Table -->
+            <div class="bg-cinema-900 border border-cinema-700/80 rounded-2xl overflow-hidden shadow-xl">
+                <div class="px-5 py-4 border-b border-cinema-700/80 flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-white">Show-wise Breakdown</h3>
+                    <span class="text-xs text-slate-400">Total Capacity: 480 Seats (6 × 80)</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-cinema-950/70 text-xs uppercase tracking-wider text-slate-400 border-b border-cinema-700/70">
+                            <tr>
+                                <th class="px-5 py-3.5">Show / Movie</th>
+                                <th class="px-4 py-3.5">Language</th>
+                                <th class="px-4 py-3.5">Timing</th>
+                                <th class="px-4 py-3.5 text-center">Sold</th>
+                                <th class="px-4 py-3.5 text-center">Available</th>
+                                <th class="px-5 py-3.5">Occupancy</th>
+                                <th class="px-5 py-3.5 text-right">Collection</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-report-tbody" class="divide-y divide-cinema-800/80">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-cinema-800/80 bg-cinema-950/80 py-5 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+            <p>CineMax Movie Ticket Booking System • C Programming CBP Web Edition</p>
+            <p>Silver ₹150 • Gold ₹200 • Platinum ₹300 • +18% GST • 10% Cancel Fee</p>
+        </div>
+    </footer>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        (function () {
+            // ---------------- Constants (mirroring C #defines) ----------------
+            const ROWS = 8;
+            const COLS = 10;
+            const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+            const MAX_SEATS_PER_BOOKING = 10;
+            const GST_RATE = 0.18;
+            const CANCEL_FEE_RATE = 0.10;
+            const STORAGE_KEY = 'cinemax_bookings_dat_v1';
+
+            // 6 Shows: 3 Movies × 2 Timings
+            const SHOWS = [
+                { id: 0, movie: 'Kalki 2898 AD', language: 'Telugu', time: '02:30 PM', icon: 'fa-rocket' },
+                { id: 1, movie: 'Kalki 2898 AD', language: 'Telugu', time: '07:00 PM', icon: 'fa-rocket' },
+                { id: 2, movie: 'Stree 2', language: 'Hindi', time: '03:15 PM', icon: 'fa-ghost' },
+                { id: 3, movie: 'Stree 2', language: 'Hindi', time: '08:15 PM', icon: 'fa-ghost' },
+                { id: 4, movie: 'Interstellar', language: 'English', time: '04:00 PM', icon: 'fa-globe' },
+                { id: 5, movie: 'Interstellar', language: 'English', time: '09:30 PM', icon: 'fa-globe' }
+            ];
+
+            // ---------------- State ----------------
+            let state = {
+                bookings: [],
+                nextBookingNum: 1001,
+                selectedShowId: 0,
+                selectedSeats: [], // array of seat codes e.g. ["A1", "D5"]
+                lastBookedTicket: null
+            };
+
+            // ---------------- Pricing Helpers ----------------
+            function getSeatTier(seatCode) {
+                const row = seatCode.charAt(0).toUpperCase();
+                if (['A', 'B', 'C'].includes(row)) return { name: 'Silver', price: 150, color: 'slate' };
+                if (['D', 'E', 'F'].includes(row)) return { name: 'Gold', price: 200, color: 'amber' };
+                return { name: 'Platinum', price: 300, color: 'purple' };
+            }
+
+            function calculateBill(seatCodes) {
+                const base = seatCodes.reduce((sum, code) => sum + getSeatTier(code).price, 0);
+                const gst = base * GST_RATE;
+                const total = base + gst;
+                return { base, gst, total };
+            }
+
+            function formatINR(amount) {
+                return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            // ---------------- Persistence (bookings.dat equivalent) ----------------
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.bookings)) {
+                            state.bookings = parsed.bookings;
+                            state.nextBookingNum = parsed.nextBookingNum || (1001 + state.bookings.length);
+                        }
+                    }
+                } catch (e) {
+                    console.error('Failed to load bookings.dat from localStorage:', e);
+                }
+            }
+
+            function saveData() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        bookings: state.bookings,
+                        nextBookingNum: state.nextBookingNum
+                    }));
+                } catch (e) {
+                    showToast('Warning: Could not save to browser storage.', 'error');
+                }
+            }
+
+            // Get Set of booked seat codes for a given showId (only Active bookings)
+            function getBookedSeatsSet(showId) {
+                const booked = new Set();
+                state.bookings.forEach(b => {
+                    if (b.showId === showId && b.status === 'ACTIVE') {
+                        b.seats.forEach(s => booked.add(s));
+                    }
+                });
+                return booked;
+            }
+
+            // ---------------- UI Helpers (Toast & Confirm Modal) ----------------
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const colors = {
+                    success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+                    error: 'bg-red-950/95 border-red-500/60 text-red-200',
+                    info: 'bg-cinema-800/95 border-amber-500/60 text-amber-100'
+                };
+                const icons = {
+                    success: 'fa-circle-check text-emerald-400',
+                    error: 'fa-circle-exclamation text-red-400',
+                    info: 'fa-circle-info text-amber-400'
+                };
+                toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-sm font-medium backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+                toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(10px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            let confirmCallback = null;
+            function openConfirmModal(title, message, onConfirm, okLabel = 'Confirm') {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                document.getElementById('confirm-ok-btn').textContent = okLabel;
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                confirmCallback = onConfirm;
+            }
+
+            function closeConfirmModal() {
+                const modal = document.getElementById('confirm-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                confirmCallback = null;
+            }
+
+            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+                if (confirmCallback) confirmCallback();
+                closeConfirmModal();
+            });
+
+            // ---------------- Tab Navigation ----------------
+            function switchTab(tabName) {
+                document.querySelectorAll('.nav-tab').forEach(btn => {
+                    const isActive = btn.dataset.tab === tabName;
+                    btn.className = `nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
+                        isActive
+                            ? 'bg-amber-500 text-cinema-950 shadow-sm'
+                            : 'text-slate-300 hover:text-white hover:bg-cinema-800'
+                    }`;
+                });
+                document.querySelectorAll('.tab-panel').forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+                });
+
+                if (tabName === 'admin') renderAdminReport();
+                if (tabName === 'book') {
+                    renderShowsGrid();
+                    renderSeatGrid();
+                    renderBillSummary();
+                }
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // ---------------- Render: Shows Grid ----------------
+            function renderShowsGrid() {
+                const container = document.getElementById('shows-grid');
+                container.innerHTML = '';
+
+                SHOWS.forEach(show => {
+                    const bookedCount = getBookedSeatsSet(show.id).size;
+                    const available = (ROWS * COLS) - bookedCount;
+                    const isActive = show.id === state.selectedShowId;
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = `text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-2.5 ${
+                        isActive
+                            ? 'bg-amber-500/10 border-amber-500 shadow-lg shadow-amber-500/10'
+                            : 'bg-cinema-900 border-cinema-700/80 hover:border-cinema-500 hover:bg-cinema-800/80'
+                    }`;
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl flex items-center justify-center ${
+                                    isActive ? 'bg-amber-500 text-cinema-950' : 'bg-cinema-800 text-amber-400'
+                                }">
+                                    <i class="fa-solid ${show.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white leading-tight">${show.movie}</h3>
+                                    <span class="text-[11px] font-medium text-slate-400">${show.language}</span>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                                available > 20 ? 'bg-emerald-500/15 text-emerald-300' :
+                                available > 0 ? 'bg-amber-500/15 text-amber-300' :
+                                'bg-red-500/15 text-red-300'
+                            }">${available} left</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-1 border-t border-cinema-700/50">
+                            <span class="font-semibold ${isActive ? 'text-amber-300' : 'text-slate-300'}">
+                                <i class="fa-regular fa-clock mr-1"></i>${show.time}
+                            </span>
+                            <span class="text-slate-500">Show #${show.id + 1}</span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => {
+                        if (state.selectedShowId !== show.id) {
+                            state.selectedShowId = show.id;
+                            state.selectedSeats = [];
+                            document.getElementById('manual-seat-error').classList.add('hidden');
+                            document.getElementById('booking-seat-error').classList.add('hidden');
+                            renderShowsGrid();
+                            renderSeatGrid();
+                            renderBillSummary();
+                        }
+                    });
+                    container.appendChild(card);
+                });
+            }
+
+            // ---------------- Render: 8x10 Seat Grid ----------------
+            function renderSeatGrid() {
+                const show = SHOWS[state.selectedShowId];
+                document.getElementById('active-show-subtitle').textContent =
+                    `${show.movie} (${show.language}) • ${show.time}`;
+
+                const container = document.getElementById('seat-grid-container');
+                container.innerHTML = '';
+                const bookedSet = getBookedSeatsSet(state.selectedShowId);
+
+                // Column Headers
+                const headerRow = document.createElement('div');
+                headerRow.className = 'grid grid-cols-12 gap-1.5 items-center text-center text-[11px] font-semibold text-slate-500 pb-1';
+                headerRow.innerHTML = '<div></div>' +
+                    Array.from({ length: COLS }, (_, i) => `<div>${i + 1}</div>`).join('') +
+                    '<div></div>';
+                container.appendChild(headerRow);
+
+                // Rows A - H
+                for (let r = 0; r < ROWS; r++) {
+                    const rowChar = ROW_LABELS[r];
+                    const tier = getSeatTier(rowChar + '1');
+
+                    const rowEl = document.createElement('div');
+                    rowEl.className = 'grid grid-cols-12 gap-1.5 items-center';
+
+                    // Row Label Left
+                    const labelLeft = document.createElement('div');
+                    labelLeft.className = 'text-xs font-bold text-slate-400 text-center';
+                    labelLeft.textContent = rowChar;
+                    rowEl.appendChild(labelLeft);
+
+                    // 10 Seats
+                    for (let c = 1; c <= COLS; c++) {
+                        const seatCode = `${rowChar}${c}`;
+                        const isBooked = bookedSet.has(seatCode);
+                        const isSelected = state.selectedSeats.includes(seatCode);
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.dataset.seat = seatCode;
+                        btn.title = `${seatCode} — ${tier.name} (₹${tier.price})`;
+
+                        if (isBooked) {
+                            btn.disabled = true;
+                            btn.className = 'seat-btn h-8 sm:h-9 rounded-lg bg-red-900/40 border border-red-500/40 text-red-400/80 text-[11px] font-semibold cursor-not-allowed flex items-center justify-center';
+                            btn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                        } else if (isSelected) {
+                            btn.className = 'seat-btn h-8 sm:h-9 rounded-lg bg-amber-500 border border-amber-200 text-cinema-950 text-[11px] font-extrabold shadow-md shadow-amber-500/30 flex items-center justify-center';
+                            btn.textContent = seatCode;
+                        } else {
+                            const borderClass = tier.name === 'Silver'
+                                ? 'border-slate-400/50 hover:border-slate-200'
+                                : tier.name === 'Gold'
+                                    ? 'border-amber-400/50 hover:border-amber-300'
+                                    : 'border-purple-400/60 hover:border-purple-300';
+                            btn.className = `seat-btn h-8 sm:h-9 rounded-lg bg-cinema-800 border ${borderClass} text-slate-300 text-[10px] font-medium hover:bg-cinema-700 flex items-center justify-center`;
+                            btn.textContent = seatCode;
+                        }
+
+                        btn.addEventListener('click', () => toggleSeat(seatCode));
+                        rowEl.appendChild(btn);
+                    }
+
+                    // Row Label Right
+                    const labelRight = document.createElement('div');
+                    labelRight.className = 'text-xs font-bold text-slate-400 text-center';
+                    labelRight.textContent = rowChar;
+                    rowEl.appendChild(labelRight);
+
+                    container.appendChild(rowEl);
+                }
+            }
+
+            function toggleSeat(seatCode) {
+                const bookedSet = getBookedSeatsSet(state.selectedShowId);
+                if (bookedSet.has(seatCode)) {
+                    showToast(`Seat ${seatCode} is already booked!`, 'error');
+                    return;
+                }
+                const idx = state.selectedSeats.indexOf(seatCode);
+                if (idx > -1) {
+                    state.selectedSeats.splice(idx, 1);
+                } else {
+                    if (state.selectedSeats.length >= MAX_SEATS_PER_BOOKING) {
+                        showToast(`Maximum ${MAX_SEATS_PER_BOOKING} seats allowed per booking.`, 'error');
+                        return;
+                    }
+                    state.selectedSeats.push(seatCode);
+                }
+                // Sort nicely (e.g., A1, A2, B4)
+                state.selectedSeats.sort((a, b) => {
+                    if (a[0] !== b[0]) return a[0].localeCompare(b[0]);
+                    return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+                });
+                document.getElementById('booking-seat-error').classList.add('hidden');
+                renderSeatGrid();
+                renderBillSummary();
+            }
+
+            // ---------------- Manual Seat Entry Validation ----------------
+            document.getElementById('apply-manual-seats-btn').addEventListener('click', () => {
+                const input = document.getElementById('manual-seat-input').value.trim().toUpperCase();
+                const errorEl = document.getElementById('manual-seat-error');
+                errorEl.classList.add('hidden');
+
+                if (!input) {
+                    errorEl.textContent = 'Please enter at least one seat code (e.g. A1, B2).';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                const tokens = input.split(/[\s,]+/).filter(Boolean);
+                if (tokens.length > MAX_SEATS_PER_BOOKING) {
+                    errorEl.textContent = `You can book at most ${MAX_SEATS_PER_BOOKING} seats at once.`;
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                const bookedSet = getBookedSeatsSet(state.selectedShowId);
+                const seen = new Set();
+                const validSeats = [];
+
+                for (const code of tokens) {
+                    const match = code.match(/^([A-H])(10|[1-9])$/);
+                    if (!match) {
+                        errorEl.textContent = `Invalid seat code "${code}". Valid range: A1 to H10.`;
+                        errorEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (seen.has(code)) {
+                        errorEl.textContent = `Duplicate seat "${code}" entered twice in the same booking.`;
+                        errorEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (bookedSet.has(code)) {
+                        errorEl.textContent = `Seat "${code}" is already booked for this show.`;
+                        errorEl.classList.remove('hidden');
+                        return;
+                    }
+                    seen.add(code);
+                    validSeats.push(code);
+                }
+
+                state.selectedSeats = validSeats.sort((a, b) => {
+                    if (a[0] !== b[0]) return a[0].localeCompare(b[0]);
+                    return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+                });
+                document.getElementById('manual-seat-input').value = '';
+                showToast(`Selected ${validSeats.length} seat(s): ${state.selectedSeats.join(', ')}`, 'success');
+                renderSeatGrid();
+                renderBillSummary();
+            });
+
+            // ---------------- Render: Bill Summary ----------------
+            function renderBillSummary() {
+                const countBadge = document.getElementById('selected-count-badge');
+                const chipsContainer = document.getElementById('selected-seats-chips');
+
+                countBadge.textContent = `${state.selectedSeats.length} / ${MAX_SEATS_PER_BOOKING}`;
+
+                if (state.selectedSeats.length === 0) {
+                    chipsContainer.innerHTML = '<span class="text-xs text-slate-500 italic">Click seats on the grid to select...</span>';
+                } else {
+                    chipsContainer.innerHTML = state.selectedSeats.map(code => {
+                        const tier = getSeatTier(code);
+                        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-semibold">
+                            ${code} <span class="text-[10px] opacity-75">₹${tier.price}</span>
+                        </span>`;
+                    }).join('');
+                }
+
+                const { base, gst, total } = calculateBill(state.selectedSeats);
+                document.getElementById('bill-base').textContent = formatINR(base);
+                document.getElementById('bill-gst').textContent = formatINR(gst);
+                document.getElementById('bill-total').textContent = formatINR(total);
+            }
+
+            // ---------------- Submit Booking Form ----------------
+            document.getElementById('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameInput = document.getElementById('customer-name');
+                const phoneInput = document.getElementById('customer-phone');
+                const nameErr = document.getElementById('name-error');
+                const phoneErr = document.getElementById('phone-error');
+                const seatErr = document.getElementById('booking-seat-error');
+
+                nameErr.classList.add('hidden');
+                phoneErr.classList.add('hidden');
+                seatErr.classList.add('hidden');
+
+                let valid = true;
+                const name = nameInput.value.trim();
+                const phone = phoneInput.value.trim();
+
+                if (state.selectedSeats.length === 0) {
+                    seatErr.textContent = 'Please select at least 1 seat before booking.';
+                    seatErr.classList.remove('hidden');
+                    valid = false;
+                }
+                if (!name) {
+                    nameErr.textContent = 'Customer name cannot be empty.';
+                    nameErr.classList.remove('hidden');
+                    valid = false;
+                }
+                if (!/^\d{10}$/.test(phone)) {
+                    phoneErr.textContent = 'Phone number must be strictly 10 numeric digits.';
+                    phoneErr.classList.remove('hidden');
+                    valid = false;
+                }
+
+                if (!valid) return;
+
+                // Final conflict check
+                const bookedSet = getBookedSeatsSet(state.selectedShowId);
+                for (const s of state.selectedSeats) {
+                    if (bookedSet.has(s)) {
+                        showToast(`Seat ${s} was already booked! Please re-select.`, 'error');
+                        return;
+                    }
+                }
+
+                const show = SHOWS[state.selectedShowId];
+                const bill = calculateBill(state.selectedSeats);
+                const booking = {
+                    id: `BK${state.nextBookingNum++}`,
+                    showId: show.id,
+                    movie: show.movie,
+                    language: show.language,
+                    time: show.time,
+                    name,
+                    phone,
+                    seats: [...state.selectedSeats],
+                    basePrice: bill.base,
+                    gst: bill.gst,
+                    total: bill.total,
+                    status: 'ACTIVE',
+                    bookedAt: new Date().toLocaleString('en-IN')
+                };
+
+                state.bookings.unshift(booking);
+                state.selectedSeats = [];
+                state.lastBookedTicket = booking;
+                saveData();
+
+                nameInput.value = '';
+                phoneInput.value = '';
+
+                renderShowsGrid();
+                renderSeatGrid();
+                renderBillSummary();
+                renderPrintableTicket(booking);
+
+                showToast(`Booking ${booking.id} confirmed! Enjoy the movie.`, 'success');
+            });
+
+            // ---------------- Printable Ticket Builder ----------------
+            function buildTicketCardHTML(booking, showPrintId = false) {
+                const isCancelled = booking.status === 'CANCELLED';
+                const statusBadge = isCancelled
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">CANCELLED</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">CONFIRMED</span>`;
+
+                return `
+                <div ${showPrintId ? 'id="printable-ticket-area"' : ''} class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 shadow-2xl overflow-hidden">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold mb-0.5">CineMax Official E-Ticket</div>
+                            <h3 class="text-xl font-extrabold text-white">${booking.movie}</h3>
+                            <p class="text-xs text-slate-400">${booking.language} • ${booking.time}</p>
+                        </div>
+                        <div class="text-right">
+                            ${statusBadge}
+                            <div class="text-sm font-mono font-bold text-amber-300 mt-1.5">${booking.id}</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs bg-cinema-950/70 rounded-xl p-3.5 border border-cinema-700/60 mb-4">
+                        <div>
+                            <span class="text-slate-500 block">Customer Name</span>
+                            <span class="text-slate-100 font-semibold">${booking.name}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Phone Number</span>
+                            <span class="text-slate-100 font-semibold">${booking.phone}</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span class="text-slate-500 block">Seats (${booking.seats.length})</span>
+                            <span class="text-amber-300 font-bold tracking-wide">${booking.seats.join(', ')}</span>
+                        </div>
+                    </div>
+
+                    <div class="ticket-divider my-4"></div>
+
+                    <div class="space-y-1.5 text-sm">
+                        <div class="flex justify-between text-slate-400">
+                            <span>Base Price</span>
+                            <span class="text-slate-200">${formatINR(booking.basePrice)}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>GST (18%)</span>
+                            <span class="text-slate-200">${formatINR(booking.gst)}</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-base pt-2 border-t border-cinema-700/60">
+                            <span class="text-white">Total Paid</span>
+                            <span class="text-amber-400">${formatINR(booking.total)}</span>
+                        </div>
+                        ${isCancelled ? `
+                        <div class="flex justify-between text-xs text-red-300 pt-1">
+                            <span>Cancellation Charge (10%)</span>
+                            <span>-${formatINR(booking.cancelCharge || booking.total * CANCEL_FEE_RATE)}</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-emerald-300 font-semibold">
+                            <span>Refunded Amount</span>
+                            <span>${formatINR(booking.refundAmount || booking.total * (1 - CANCEL_FEE_RATE))}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="no-print mt-5 pt-4 border-t border-cinema-700/60 flex flex-wrap gap-2 justify-between items-center">
+                        <span class="text-[11px] text-slate-500">${booking.bookedAt}</span>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="window.printTicket('${booking.id}')" class="px-3.5 py-1.5 rounded-lg bg-cinema-700 hover:bg-cinema-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-print"></i> Print Ticket
+                            </button>
+                            ${!isCancelled ? `
+                            <button type="button" onclick="window.jumpToCancel('${booking.id}')" class="px-3.5 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900/80 border border-red-500/40 text-red-300 text-xs font-semibold transition">
+                                Cancel
+                            </button>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            function renderPrintableTicket(booking) {
+                const container = document.getElementById('latest-ticket-container');
+                container.classList.remove('hidden');
+                container.innerHTML = buildTicketCardHTML(booking, true);
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            window.printTicket = function (id) {
+                const booking = state.bookings.find(b => b.id === id);
+                if (!booking) return;
+                const container = document.getElementById('latest-ticket-container');
+                container.innerHTML = buildTicketCardHTML(booking, true);
+                container.classList.remove('hidden');
+                setTimeout(() => window.print(), 100);
+            };
+
+            window.jumpToCancel = function (id) {
+                switchTab('cancel');
+                document.getElementById('cancel-id-input').value = id;
+                lookupCancelBooking(id);
+            };
+
+            // ---------------- Tab 2: Find Ticket ----------------
+            document.getElementById('find-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = document.getElementById('find-query').value.trim().toUpperCase();
+                const resultsContainer = document.getElementById('find-results');
+
+                if (!query) {
+                    resultsContainer.innerHTML = `<div class="text-center text-sm text-amber-300 bg-cinema-900 border border-cinema-700 rounded-xl p-6">Please enter a Booking ID or 10-digit phone number.</div>`;
+                    return;
+                }
+
+                const matches = state.bookings.filter(b =>
+                    b.id.toUpperCase() === query || b.phone === query
+                );
+
+                if (matches.length === 0) {
+                    resultsContainer.innerHTML = `
+                        <div class="text-center bg-cinema-900 border border-cinema-700 rounded-2xl p-8">
+                            <i class="fa-solid fa-ticket-simple text-3xl text-slate-600 mb-2"></i>
+                            <p class="text-sm text-slate-300 font-medium">No bookings found for "${query}".</p>
+                            <p class="text-xs text-slate-500 mt-1">Double-check the Booking ID (e.g. BK1001) or phone number.</p>
+                        </div>`;
+                    return;
+                }
+
+                resultsContainer.innerHTML = matches.map(b => buildTicketCardHTML(b, false)).join('');
+            });
+
+            // ---------------- Tab 3: Cancel Booking ----------------
+            function lookupCancelBooking(rawId) {
+                const id = rawId.trim().toUpperCase();
+                const container = document.getElementById('cancel-preview-container');
+
+                if (!id) {
+                    container.innerHTML = '';
+                    return;
+                }
+
+                const booking = state.bookings.find(b => b.id.toUpperCase() === id);
+                if (!booking) {
+                    container.innerHTML = `<div class="bg-cinema-900 border border-red-500/40 rounded-2xl p-6 text-center text-sm text-red-300">Booking ID <strong>${id}</strong> not found.</div>`;
+                    return;
+                }
+
+                if (booking.status === 'CANCELLED') {
+                    container.innerHTML = `<div class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-200">Booking <strong>${booking.id}</strong> has already been cancelled.</div>`;
+                    return;
+                }
+
+                const charge = booking.total * CANCEL_FEE_RATE;
+                const refund = booking.total - charge;
+
+                container.innerHTML = `
+                <div class="bg-cinema-900 border border-cinema-700/80 rounded-2xl p-6 shadow-xl space-y-5">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">${booking.movie} (${booking.language})</h3>
+                            <p class="text-xs text-slate-400">${booking.time} • Booking ID: <span class="text-amber-300 font-mono font-bold">${booking.id}</span></p>
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">ACTIVE</span>
+                    </div>
+
+                    <div class="text-xs bg-cinema-950/70 rounded-xl p-3.5 border border-cinema-700/60 grid grid-cols-2 gap-2">
+                        <div><span class="text-slate-500">Customer:</span> <strong class="text-slate-200">${booking.name}</strong></div>
+                        <div><span class="text-slate-500">Phone:</span> <strong class="text-slate-200">${booking.phone}</strong></div>
+                        <div class="col-span-2"><span class="text-slate-500">Seats to free:</span> <strong class="text-amber-300">${booking.seats.join(', ')}</strong></div>
+                    </div>
+
+                    <div class="space-y-2 text-sm border-t border-cinema-700/70 pt-4">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Original Total Paid</span>
+                            <span class="font-semibold">${formatINR(booking.total)}</span>
+                        </div>
+                        <div class="flex justify-between text-red-400">
+                            <span>Cancellation Charge (10%)</span>
+                            <span class="font-semibold">- ${formatINR(charge)}</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-cinema-700/60">
+                            <span class="font-bold text-white">Net Refund Amount</span>
+                            <span class="text-xl font-extrabold text-emerald-400">${formatINR(refund)}</span>
+                        </div>
+                    </div>
+
+                    <button id="confirm-cancel-booking-btn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-ban"></i>
+                        Confirm Cancellation & Free Seats
+                    </button>
+                </div>`;
+
+                document.getElementById('confirm-cancel-booking-btn').addEventListener('click', () => {
+                    booking.status = 'CANCELLED';
+                    booking.cancelCharge = charge;
+                    booking.refundAmount = refund;
+                    saveData();
+                    showToast(`Booking ${booking.id} cancelled. Refund: ${formatINR(refund)}`, 'success');
+                    lookupCancelBooking(booking.id);
+                    renderShowsGrid();
+                    renderSeatGrid();
+                });
+            }
+
+            document.getElementById('cancel-lookup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                lookupCancelBooking(document.getElementById('cancel-id-input').value);
+            });
+
+            // ---------------- Tab 4: Admin Report ----------------
+            function renderAdminReport() {
+                const activeBookings = state.bookings.filter(b => b.status === 'ACTIVE');
+                const totalTickets = activeBookings.reduce((sum, b) => sum + b.seats.length, 0);
+                const totalCapacity = SHOWS.length * ROWS * COLS;
+                const overallOccupancy = totalCapacity ? (totalTickets / totalCapacity) * 100 : 0;
+                const totalCollection = activeBookings.reduce((sum, b) => sum + b.total, 0);
+
+                // KPI Cards
+                const kpiGrid = document.getElementById('admin-kpi-grid');
+                const kpis = [
+                    { label: 'Total Tickets Sold', value: totalTickets, icon: 'fa-ticket', color: 'text-amber-400', bg: 'bg-amber-500/15' },
+                    { label: 'Overall Occupancy', value: `${overallOccupancy.toFixed(1)}%`, icon: 'fa-percent', color: 'text-emerald-400', bg: 'bg-emerald-500/15' },
+                    { label: 'Total Collection', value: formatINR(totalCollection), icon: 'fa-indian-rupee-sign', color: 'text-purple-400', bg: 'bg-purple-500/15' },
+                    { label: 'Active Bookings', value: activeBookings.length, icon: 'fa-receipt', color: 'text-sky-400', bg: 'bg-sky-500/15' }
+                ];
+
+                kpiGrid.innerHTML = kpis.map(k => `
+                    <div class="bg-cinema-900 border border-cinema-700/80 rounded-2xl p-5 flex items-center gap-4 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl ${k.bg} ${k.color} flex items-center justify-center text-xl">
+                            <i class="fa-solid ${k.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-medium">${k.label}</div>
+                            <div class="text-2xl font-extrabold text-white mt-0.5">${k.value}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Table Rows
+                const tbody = document.getElementById('admin-report-tbody');
+                tbody.innerHTML = SHOWS.map(show => {
+                    const showBookings = activeBookings.filter(b => b.showId === show.id);
+                    const sold = showBookings.reduce((s, b) => s + b.seats.length, 0);
+                    const available = (ROWS * COLS) - sold;
+                    const occ = (sold / (ROWS * COLS)) * 100;
+                    const collection = showBookings.reduce((s, b) => s + b.total, 0);
+
+                    return `
+                        <tr class="hover:bg-cinema-800/40 transition">
+                            <td class="px-5 py-4 font-semibold text-white">${show.movie}</td>
+                            <td class="px-4 py-4 text-slate-300">${show.language}</td>
+                            <td class="px-4 py-4 text-slate-300">${show.time}</td>
+                            <td class="px-4 py-4 text-center font-bold text-amber-300">${sold}</td>
+                            <td class="px-4 py-4 text-center text-slate-300">${available}</td>
+                            <td class="px-5 py-4 min-w-[160px]">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="flex-1 h-2 bg-cinema-950 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full ${occ >= 75 ? 'bg-emerald-400' : occ >= 40 ? 'bg-amber-400' : 'bg-sky-400'}" style="width: ${occ}%"></div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-300 w-10 text-right">${occ.toFixed(0)}%</span>
+                                </div>
+                            </td>
+                            <td class="px-5 py-4 text-right font-bold text-white">${formatINR(collection)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Reset All Data
+            document.getElementById('reset-data-btn').addEventListener('click', () => {
+                openConfirmModal(
+                    'Reset All Bookings?',
+                    'This will permanently clear all saved bookings in bookings.dat (localStorage) and reset all 480 seats to available.',
+                    () => {
+                        state.bookings = [];
+                        state.nextBookingNum = 1001;
+                        state.selectedSeats = [];
+                        saveData();
+                        document.getElementById('latest-ticket-container').classList.add('hidden');
+                        renderAdminReport();
+                        renderShowsGrid();
+                        renderSeatGrid();
+                        renderBillSummary();
+                        showToast('All bookings cleared. System reset.', 'info');
+                    },
+                    'Yes, Reset'
+                );
+            });
+
+            // ---------------- Init ----------------
+            loadData();
+            renderShowsGrid();
+            renderSeatGrid();
+            renderBillSummary();
+        })();
+    </script>
+</body>
+</html>
