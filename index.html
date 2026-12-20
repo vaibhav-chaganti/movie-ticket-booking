@@ -3,39 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineMax — Movie Ticket Booking System</title>
+    <title>CineMax — Movie Ticket Booking System (C + WebAssembly)</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-8{margin-left:2rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[28px\]{min-height:28px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\[160px\]{min-width:160px}.min-w-\[520px\]{min-width:520px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-2\.5{row-gap:.625rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-cinema-800\/80>:not([hidden])~:not([hidden]){border-color:rgba(19,25,36,.8)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400\/50{border-color:rgba(251,191,36,.5)}.border-amber-400\/70{border-color:rgba(251,191,36,.7)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-cinema-600{--tw-border-opacity:1;border-color:rgb(42 54 77/var(--tw-border-opacity,1))}.border-cinema-700{--tw-border-opacity:1;border-color:rgb(28 37 54/var(--tw-border-opacity,1))}.border-cinema-700\/50{border-color:rgba(28,37,54,.5)}.border-cinema-700\/60{border-color:rgba(28,37,54,.6)}.border-cinema-700\/70{border-color:rgba(28,37,54,.7)}.border-cinema-700\/80{border-color:rgba(28,37,54,.8)}.border-cinema-800\/80{border-color:rgba(19,25,36,.8)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-purple-400\/60{border-color:rgba(192,132,252,.6)}.border-purple-400\/80{border-color:rgba(192,132,252,.8)}.border-red-500\/40{border-color:rgba(239,68,68,.4)}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-red-500\/60{border-color:rgba(239,68,68,.6)}.border-slate-400\/50{border-color:rgba(148,163,184,.5)}.border-slate-400\/70{border-color:rgba(148,163,184,.7)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-cinema-700{--tw-bg-opacity:1;background-color:rgb(28 37 54/var(--tw-bg-opacity,1))}.bg-cinema-800{--tw-bg-opacity:1;background-color:rgb(19 25 36/var(--tw-bg-opacity,1))}.bg-cinema-800\/95{background-color:rgba(19,25,36,.95)}.bg-cinema-900{--tw-bg-opacity:1;background-color:rgb(12 16 23/var(--tw-bg-opacity,1))}.bg-cinema-900\/90{background-color:rgba(12,16,23,.9)}.bg-cinema-950{--tw-bg-opacity:1;background-color:rgb(7 9 14/var(--tw-bg-opacity,1))}.bg-cinema-950\/70{background-color:rgba(7,9,14,.7)}.bg-cinema-950\/80{background-color:rgba(7,9,14,.8)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-950\/95{background-color:rgba(2,44,34,.95)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-red-500\/15{background-color:rgba(239,68,68,.15)}.bg-red-500\/20{background-color:rgba(239,68,68,.2)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-900\/40{background-color:rgba(127,29,29,.4)}.bg-red-900\/50{background-color:rgba(127,29,29,.5)}.bg-red-950\/60{background-color:rgba(69,10,10,.6)}.bg-red-950\/70{background-color:rgba(69,10,10,.7)}.bg-red-950\/95{background-color:rgba(69,10,10,.95)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.p-1\.5{padding:.375rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.25em\]{letter-spacing:.25em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-300\/90{color:rgba(252,211,77,.9)}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/80{color:rgba(251,191,36,.8)}.text-cinema-950{--tw-text-opacity:1;color:rgb(7 9 14/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-300\/90{color:hsla(0,94%,82%,.9)}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-400\/80{color:hsla(0,91%,71%,.8)}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.opacity-75{opacity:.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-amber-500\/10{--tw-shadow-color:rgba(245,158,11,.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/20{--tw-shadow-color:rgba(245,158,11,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/30{--tw-shadow-color:rgba(245,158,11,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/40{--tw-shadow-color:rgba(245,158,11,.4);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.selection\:bg-amber-500\/30 ::-moz-selection{background-color:rgba(245,158,11,.3)}.selection\:bg-amber-500\/30 ::selection{background-color:rgba(245,158,11,.3)}.selection\:text-amber-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:text-amber-200 ::selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:bg-amber-500\/30::-moz-selection{background-color:rgba(245,158,11,.3)}.selection\:bg-amber-500\/30::selection{background-color:rgba(245,158,11,.3)}.selection\:text-amber-200::-moz-selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:text-amber-200::selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-purple-300:hover{--tw-border-opacity:1;border-color:rgb(216 180 254/var(--tw-border-opacity,1))}.hover\:border-slate-200:hover{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-cinema-600:hover{--tw-bg-opacity:1;background-color:rgb(42 54 77/var(--tw-bg-opacity,1))}.hover\:bg-cinema-700:hover{--tw-bg-opacity:1;background-color:rgb(28 37 54/var(--tw-bg-opacity,1))}.hover\:bg-cinema-800:hover{--tw-bg-opacity:1;background-color:rgb(19 25 36/var(--tw-bg-opacity,1))}.hover\:bg-cinema-800\/40:hover{background-color:rgba(19,25,36,.4)}.hover\:bg-cinema-800\/80:hover{background-color:rgba(19,25,36,.8)}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-red-900\/70:hover{background-color:rgba(127,29,29,.7)}.hover\:bg-red-900\/80:hover{background-color:rgba(127,29,29,.8)}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-amber-300:hover{--tw-gradient-to:#fcd34d var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11/var(--tw-ring-opacity,1))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:h-9{height:2.25rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-auto{align-self:auto}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width:1280px){.xl\:col-span-4{grid-column:span 4/span 4}.xl\:col-span-8{grid-column:span 8/span 8}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
     <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/800.css">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        cinema: {
-                            950: '#07090e',
-                            900: '#0c1017',
-                            800: '#131924',
-                            700: '#1c2536',
-                            600: '#2a364d',
-                            amber: '#f59e0b',
-                            gold: '#fbbf24',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -170,9 +144,9 @@
                     </div>
                     <div>
                         <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                            CineMax <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">CBP Edition</span>
+                            CineMax <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">C Powered</span>
                         </h1>
-                        <p class="text-xs text-slate-400">Movie Ticket Booking System • Persistent Storage (<code class="text-amber-400/80">bookings.dat</code>)</p>
+                        <p class="text-xs text-slate-400">Movie Ticket Booking System • Logic in <code class="text-amber-400/80">cinemax.c</code> (WebAssembly) • Data: <code class="text-amber-400/80">bookings.dat</code></p>
                     </div>
                 </div>
 
@@ -408,7 +382,7 @@
                         <i class="fa-solid fa-chart-pie text-amber-400"></i>
                         Admin Sales & Occupancy Report
                     </h2>
-                    <p class="text-xs text-slate-400 mt-0.5">Live summary generated from <code class="text-amber-300">bookings.dat</code> (browser localStorage)</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Computed by <code class="text-amber-300">api_report()</code> in cinemax.c from <code class="text-amber-300">bookings.dat</code></p>
                 </div>
                 <button id="reset-data-btn" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 text-xs font-semibold transition flex items-center gap-2">
                     <i class="fa-solid fa-trash-can"></i>
@@ -453,780 +427,445 @@
     <!-- Footer -->
     <footer class="border-t border-cinema-800/80 bg-cinema-950/80 py-5 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-            <p>CineMax Movie Ticket Booking System • C Programming CBP Web Edition</p>
+            <p>CineMax • C Programming CBP • Booking logic written in C (<a href="cinemax.c" class="text-amber-400 hover:underline">cinemax.c</a>), compiled to WebAssembly</p>
             <p>Silver ₹150 • Gold ₹200 • Platinum ₹300 • +18% GST • 10% Cancel Fee</p>
         </div>
     </footer>
 
-    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <!-- ==================== APPLICATION ====================
+         All booking logic lives in cinemax.c (compiled to WebAssembly).
+         This script only draws the screen and calls the C functions. -->
     <script>
-        (function () {
-            // ---------------- Constants (mirroring C #defines) ----------------
-            const ROWS = 8;
-            const COLS = 10;
+        const CINEMAX_WASM = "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AGotAAAhAiADQQVqIgAhAyAAQSNHDQALIAFBADoAI0EADwsCQCADQcQAaigCACICQQFIDQAgAkEDcSEEIANBDGooAgAhBUEAIQECQCACQQRJDQAgAkH8////B3EhBkEAIQEgBUGQAWxBsI2AgABqIQAgAyECA0AgACACQcgAaigCAEEKbGogAkHwAGooAgBqQc8AOgAAIAAgAkHMAGooAgBBCmxqIAJB9ABqKAIAakHPADoAACAAIAJB0ABqKAIAQQpsaiACQfgAaigCAGpBzwA6AAAgACACQdQAaigCAEEKbGogAkH8AGooAgBqQc8AOgAAIAJBEGohAiAGIAFBBGoiAUcNAAsLIARFDQAgBEECdCEGIAMgAUECdGohAUEAIQIgBUGQAWwhBANAIAQgASACaiIAQcgAaigCAEEKbGogAEHwAGooAgBqQbCNgIAAakHPADoAACAGIAJBBGoiAkcNAAsLIANBpAFqQQA2AgAgA0GoAWogA0GgAWooAgAiAkEKbSIANgIAIANBrAFqIAIgAGs2AgBBAQ8LIAFBLjsAFCABQe/quaMGNgAQIAFCyYiB8faNnZDmADcACCABQsLevduWzduzIDcAAEEAC/kCAQR/QQBCosrJk/fNnJE6NwOIoYaAAEEAQvvEvNumxI6YLDcDgKGGgABBESEBQQBBETYC+KCGgABBAEEiOgCQoYaAAEERIQICQANAIAIhAwJAAkACQAJAIAAtAAAiAkEiRg0AIAJB3ABGDQAgAkUNBSADQb6aDEwNASADIQIgAEEBaiEADAQLAkAgA0G+mgxMDQAgAyECIABBAWohAAwECyADQYChhoAAakHcADoAAEEAIANBAWoiBDYC+KCGgABBv5oMIQFBv5oMIQIgA0G+mgxGDQIgAC0AACECQQIhAQwBCyACQSAgAkEgSxshAkEBIQEgAyEECyAEQYChhoAAaiACOgAAQQAgAyABaiIBNgL4oIaAACABIQILIABBAWohAAwACwsCQCADQb6aDEoNACADQYChhoAAakEiOgAAQQAgA0EBaiIBNgL4oIaAAAsCQCABQb6aDEoNAEEAIAFBAWo2AvighoAAIAFBgKGGgABqQf0AOgAACwupUAEKfyOAgICAAEEQayEBIAAoAgQhAgJAQQAoAvighoAAIgNBvpoMSg0AQb6aDCADayIEQQggBEEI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oIaAACAKQYChhoAAaiAAQQRqIAlqQX5qLQAAOgAAIA0hCgsgCUF/aiIJQQFKDQALAkAgCkG+mgxKDQAgCkGAoYaAAGpB/QA6AABBACAKQQFqIgo2AvighoAACyAKQYChhoAAakEAOgAAIAoLC9kLAgBBgAgL6gRdfQBnc3QAcmVmdW5kQW1vdW50AGxlZnQAYm9va2VkQXQAc3RhdHVzAHRpY2tldHMAc2VhdHMAYWN0aXZlQm9va2luZ3MAY29sbGVjdGlvbgB0b3RhbABiYXNlAHBob25lAHRpbWUAbmFtZQBhdmFpbGFibGUAbW92aWUAY2hhcmdlAGNhbmNlbENoYXJnZQBsYW5ndWFnZQBiYXNlUHJpY2UAcmVmdW5kAHNvbGQAaWQAc2hvd0lkAF0sImJvb2tpbmdzIjpbAHsiaWQiOiJCSwBBQ1RJVkUAQ0FOQ0VMTEVEAHsib2siOjEsImJvb2tpbmciOgBvY2N1cGFuY3lYMTAAQ3VzdG9tZXIgbmFtZSBjYW5ub3QgYmUgZW1wdHkuAFNlYXQgaXMgYWxyZWFkeSBib29rZWQgZm9yIHRoaXMgc2hvdy4ASW52YWxpZCBzaG93LgBQbGVhc2Ugc2VsZWN0IGF0IGxlYXN0IDEgc2VhdC4AUGhvbmUgbnVtYmVyIG11c3QgYmUgc3RyaWN0bHkgMTAgbnVtZXJpYyBkaWdpdHMuAER1cGxpY2F0ZSBzZWF0IGVudGVyZWQgdHdpY2UgaW4gdGhlIHNhbWUgYm9va2luZy4AWW91IGNhbiBib29rIGF0IG1vc3QgMTAgc2VhdHMgYXQgb25jZS4AQm9va2luZyBJRCBub3QgZm91bmQuAEJvb2tpbmcgaGFzIGFscmVhZHkgYmVlbiBjYW5jZWxsZWQuAEludmFsaWQgc2VhdCBjb2RlLiBWYWxpZCByYW5nZTogQTEgdG8gSDEwLgBdLAAiLAAAQfAMC+AGS2Fsa2kgMjg5OCBBRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRlbHVndQAAAAAAADAyOjMwIFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAS2Fsa2kgMjg5OCBBRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRlbHVndQAAAAAAADA3OjAwIFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU3RyZWUgMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhpbmRpAAAAAAAAADAzOjE1IFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU3RyZWUgMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhpbmRpAAAAAAAAADA4OjE1IFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW50ZXJzdGVsbGFyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEVuZ2xpc2gAAAAAADA0OjAwIFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW50ZXJzdGVsbGFyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEVuZ2xpc2gAAAAAADA5OjMwIFBNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+
+        (async function () {
+            const ROWS = 8, COLS = 10, MAX_SEATS_PER_BOOKING = 10;
             const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-            const MAX_SEATS_PER_BOOKING = 10;
-            const GST_RATE = 0.18;
-            const CANCEL_FEE_RATE = 0.10;
-            const STORAGE_KEY = 'cinemax_bookings_dat_v1';
+            const STORAGE_KEY = 'cinemax_bookings_dat_c';   // bookings.dat (bytes of the C struct Store)
+            const ICONS = ['fa-rocket', 'fa-rocket', 'fa-ghost', 'fa-ghost', 'fa-globe', 'fa-globe'];
 
-            // 6 Shows: 3 Movies × 2 Timings
-            const SHOWS = [
-                { id: 0, movie: 'Kalki 2898 AD', language: 'Telugu', time: '02:30 PM', icon: 'fa-rocket' },
-                { id: 1, movie: 'Kalki 2898 AD', language: 'Telugu', time: '07:00 PM', icon: 'fa-rocket' },
-                { id: 2, movie: 'Stree 2', language: 'Hindi', time: '03:15 PM', icon: 'fa-ghost' },
-                { id: 3, movie: 'Stree 2', language: 'Hindi', time: '08:15 PM', icon: 'fa-ghost' },
-                { id: 4, movie: 'Interstellar', language: 'English', time: '04:00 PM', icon: 'fa-globe' },
-                { id: 5, movie: 'Interstellar', language: 'English', time: '09:30 PM', icon: 'fa-globe' }
-            ];
+            // ---------------- Load the C program (WebAssembly) ----------------
+            const wasmBytes = Uint8Array.from(atob(CINEMAX_WASM), ch => ch.charCodeAt(0));
+            const { instance } = await WebAssembly.instantiate(wasmBytes, {});
+            const C = instance.exports;
+            const encoder = new TextEncoder(), decoder = new TextDecoder();
 
-            // ---------------- State ----------------
-            let state = {
-                bookings: [],
-                nextBookingNum: 1001,
-                selectedShowId: 0,
-                selectedSeats: [], // array of seat codes e.g. ["A1", "D5"]
-                lastBookedTicket: null
-            };
-
-            // ---------------- Pricing Helpers ----------------
-            function getSeatTier(seatCode) {
-                const row = seatCode.charAt(0).toUpperCase();
-                if (['A', 'B', 'C'].includes(row)) return { name: 'Silver', price: 150, color: 'slate' };
-                if (['D', 'E', 'F'].includes(row)) return { name: 'Gold', price: 200, color: 'amber' };
-                return { name: 'Platinum', price: 300, color: 'purple' };
+            // Writes text into the C ioBuffer
+            function writeInput(text) {
+                const bytes = encoder.encode((text || '') + '\0');
+                new Uint8Array(C.memory.buffer, C.io_buffer(), bytes.length).set(bytes.subarray(0, 511));
+            }
+            // Calls a C function and reads its JSON reply from ioBuffer
+            function callC(fn, text, arg) {
+                if (text !== undefined) writeInput(text);
+                const len = arg === undefined ? C[fn]() : C[fn](arg);
+                return JSON.parse(decoder.decode(new Uint8Array(C.memory.buffer, C.io_buffer(), len)));
             }
 
-            function calculateBill(seatCodes) {
-                const base = seatCodes.reduce((sum, code) => sum + getSeatTier(code).price, 0);
-                const gst = base * GST_RATE;
-                const total = base + gst;
-                return { base, gst, total };
-            }
-
-            function formatINR(amount) {
-                return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            }
-
-            // ---------------- Persistence (bookings.dat equivalent) ----------------
-            function loadData() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed.bookings)) {
-                            state.bookings = parsed.bookings;
-                            state.nextBookingNum = parsed.nextBookingNum || (1001 + state.bookings.length);
-                        }
-                    }
-                } catch (e) {
-                    console.error('Failed to load bookings.dat from localStorage:', e);
-                }
-            }
-
+            // ---------------- bookings.dat (saved bytes of struct Store) ----------------
             function saveData() {
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                        bookings: state.bookings,
-                        nextBookingNum: state.nextBookingNum
-                    }));
+                    const bytes = new Uint8Array(C.memory.buffer, C.store_ptr(), C.store_used());
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+                    localStorage.setItem(STORAGE_KEY, btoa(bin));
                 } catch (e) {
-                    showToast('Warning: Could not save to browser storage.', 'error');
+                    showToast('Warning: Could not save bookings.dat in this browser.', 'error');
                 }
             }
-
-            // Get Set of booked seat codes for a given showId (only Active bookings)
-            function getBookedSeatsSet(showId) {
-                const booked = new Set();
-                state.bookings.forEach(b => {
-                    if (b.showId === showId && b.status === 'ACTIVE') {
-                        b.seats.forEach(s => booked.add(s));
-                    }
-                });
-                return booked;
+            function loadData() {
+                let saved = null;
+                try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { saved = null; }
+                if (saved) {
+                    try {
+                        const bytes = Uint8Array.from(atob(saved), ch => ch.charCodeAt(0));
+                        if (bytes.length <= C.store_size()) {
+                            new Uint8Array(C.memory.buffer, C.store_ptr(), bytes.length).set(bytes);
+                            C.api_after_load();
+                            return;
+                        }
+                    } catch (e) { /* unreadable: start fresh */ }
+                }
+                C.api_reset();
             }
 
-            // ---------------- UI Helpers (Toast & Confirm Modal) ----------------
+            // ---------------- State (read from C) ----------------
+            const state = { shows: [], bookings: [], selectedShowId: 0, selectedSeats: [] };
+            function refresh() {
+                const s = callC('api_state');
+                state.shows = s.shows;
+                state.bookings = s.bookings;
+            }
+            function getBookedSeatsSet(showId) {
+                const set = new Set(), map = state.shows[showId].seats;
+                for (let i = 0; i < map.length; i++)
+                    if (map[i] === 'X') set.add(ROW_LABELS[Math.floor(i / COLS)] + ((i % COLS) + 1));
+                return set;
+            }
+            function getSeatTier(code) {
+                const row = code.charAt(0);
+                if ('ABC'.includes(row)) return { name: 'Silver', price: 150 };
+                if ('DEF'.includes(row)) return { name: 'Gold', price: 200 };
+                return { name: 'Platinum', price: 300 };
+            }
+            const money = paise => '₹' + (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const esc = t => String(t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            const sortSeats = list => list.sort((a, b) => a[0] !== b[0] ? a[0].localeCompare(b[0]) : parseInt(a.slice(1)) - parseInt(b.slice(1)));
+
+            // ---------------- Toast & confirm modal ----------------
             function showToast(message, type = 'info') {
                 const container = document.getElementById('toast-container');
                 const toast = document.createElement('div');
-                const colors = {
-                    success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
-                    error: 'bg-red-950/95 border-red-500/60 text-red-200',
-                    info: 'bg-cinema-800/95 border-amber-500/60 text-amber-100'
-                };
-                const icons = {
-                    success: 'fa-circle-check text-emerald-400',
-                    error: 'fa-circle-exclamation text-red-400',
-                    info: 'fa-circle-info text-amber-400'
-                };
+                const colors = { success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200', error: 'bg-red-950/95 border-red-500/60 text-red-200', info: 'bg-cinema-800/95 border-amber-500/60 text-amber-100' };
+                const icons = { success: 'fa-circle-check text-emerald-400', error: 'fa-circle-exclamation text-red-400', info: 'fa-circle-info text-amber-400' };
                 toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-sm font-medium backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
-                toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+                toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${esc(message)}</span>`;
                 container.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transform = 'translateY(10px)';
-                    setTimeout(() => toast.remove(), 300);
-                }, 3200);
+                setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; setTimeout(() => toast.remove(), 300); }, 3200);
             }
-
             let confirmCallback = null;
             function openConfirmModal(title, message, onConfirm, okLabel = 'Confirm') {
                 document.getElementById('confirm-title').textContent = title;
                 document.getElementById('confirm-message').textContent = message;
                 document.getElementById('confirm-ok-btn').textContent = okLabel;
                 const modal = document.getElementById('confirm-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                modal.classList.remove('hidden'); modal.classList.add('flex');
                 confirmCallback = onConfirm;
             }
-
             function closeConfirmModal() {
                 const modal = document.getElementById('confirm-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+                modal.classList.add('hidden'); modal.classList.remove('flex');
                 confirmCallback = null;
             }
-
             document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
-            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-                if (confirmCallback) confirmCallback();
-                closeConfirmModal();
-            });
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => { if (confirmCallback) confirmCallback(); closeConfirmModal(); });
 
-            // ---------------- Tab Navigation ----------------
+            // ---------------- Tabs ----------------
             function switchTab(tabName) {
                 document.querySelectorAll('.nav-tab').forEach(btn => {
                     const isActive = btn.dataset.tab === tabName;
-                    btn.className = `nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
-                        isActive
-                            ? 'bg-amber-500 text-cinema-950 shadow-sm'
-                            : 'text-slate-300 hover:text-white hover:bg-cinema-800'
-                    }`;
+                    btn.className = `nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${isActive ? 'bg-amber-500 text-cinema-950 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-cinema-800'}`;
                 });
-                document.querySelectorAll('.tab-panel').forEach(panel => {
-                    panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
-                });
-
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabName}`));
                 if (tabName === 'admin') renderAdminReport();
-                if (tabName === 'book') {
-                    renderShowsGrid();
-                    renderSeatGrid();
-                    renderBillSummary();
-                }
+                if (tabName === 'book') { renderShowsGrid(); renderSeatGrid(); renderBillSummary(); }
             }
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-            document.querySelectorAll('.nav-tab').forEach(btn => {
-                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-            });
-
-            // ---------------- Render: Shows Grid ----------------
+            // ---------------- Shows ----------------
             function renderShowsGrid() {
                 const container = document.getElementById('shows-grid');
                 container.innerHTML = '';
-
-                SHOWS.forEach(show => {
-                    const bookedCount = getBookedSeatsSet(show.id).size;
-                    const available = (ROWS * COLS) - bookedCount;
-                    const isActive = show.id === state.selectedShowId;
-
+                state.shows.forEach(show => {
+                    const available = show.left, isActive = show.id === state.selectedShowId;
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = `text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-2.5 ${
-                        isActive
-                            ? 'bg-amber-500/10 border-amber-500 shadow-lg shadow-amber-500/10'
-                            : 'bg-cinema-900 border-cinema-700/80 hover:border-cinema-500 hover:bg-cinema-800/80'
-                    }`;
+                    card.className = `text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-2.5 ${isActive ? 'bg-amber-500/10 border-amber-500 shadow-lg shadow-amber-500/10' : 'bg-cinema-900 border-cinema-700/80 hover:border-cinema-500 hover:bg-cinema-800/80'}`;
                     card.innerHTML = `
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl flex items-center justify-center ${
-                                    isActive ? 'bg-amber-500 text-cinema-950' : 'bg-cinema-800 text-amber-400'
-                                }">
-                                    <i class="fa-solid ${show.icon}"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-white leading-tight">${show.movie}</h3>
-                                    <span class="text-[11px] font-medium text-slate-400">${show.language}</span>
-                                </div>
+                                <div class="w-9 h-9 rounded-xl flex items-center justify-center ${isActive ? 'bg-amber-500 text-cinema-950' : 'bg-cinema-800 text-amber-400'}"><i class="fa-solid ${ICONS[show.id]}"></i></div>
+                                <div><h3 class="text-sm font-bold text-white leading-tight">${esc(show.movie)}</h3><span class="text-[11px] font-medium text-slate-400">${esc(show.language)}</span></div>
                             </div>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                                available > 20 ? 'bg-emerald-500/15 text-emerald-300' :
-                                available > 0 ? 'bg-amber-500/15 text-amber-300' :
-                                'bg-red-500/15 text-red-300'
-                            }">${available} left</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${available > 20 ? 'bg-emerald-500/15 text-emerald-300' : available > 0 ? 'bg-amber-500/15 text-amber-300' : 'bg-red-500/15 text-red-300'}">${available} left</span>
                         </div>
                         <div class="flex items-center justify-between text-xs pt-1 border-t border-cinema-700/50">
-                            <span class="font-semibold ${isActive ? 'text-amber-300' : 'text-slate-300'}">
-                                <i class="fa-regular fa-clock mr-1"></i>${show.time}
-                            </span>
+                            <span class="font-semibold ${isActive ? 'text-amber-300' : 'text-slate-300'}"><i class="fa-regular fa-clock mr-1"></i>${esc(show.time)}</span>
                             <span class="text-slate-500">Show #${show.id + 1}</span>
-                        </div>
-                    `;
+                        </div>`;
                     card.addEventListener('click', () => {
                         if (state.selectedShowId !== show.id) {
                             state.selectedShowId = show.id;
                             state.selectedSeats = [];
                             document.getElementById('manual-seat-error').classList.add('hidden');
                             document.getElementById('booking-seat-error').classList.add('hidden');
-                            renderShowsGrid();
-                            renderSeatGrid();
-                            renderBillSummary();
+                            renderShowsGrid(); renderSeatGrid(); renderBillSummary();
                         }
                     });
                     container.appendChild(card);
                 });
             }
 
-            // ---------------- Render: 8x10 Seat Grid ----------------
+            // ---------------- 8 x 10 seat grid (from the C seats[ROWS][COLS]) ----------------
             function renderSeatGrid() {
-                const show = SHOWS[state.selectedShowId];
-                document.getElementById('active-show-subtitle').textContent =
-                    `${show.movie} (${show.language}) • ${show.time}`;
-
+                const show = state.shows[state.selectedShowId];
+                document.getElementById('active-show-subtitle').textContent = `${show.movie} (${show.language}) • ${show.time}`;
                 const container = document.getElementById('seat-grid-container');
                 container.innerHTML = '';
-                const bookedSet = getBookedSeatsSet(state.selectedShowId);
+                const booked = getBookedSeatsSet(state.selectedShowId);
 
-                // Column Headers
-                const headerRow = document.createElement('div');
-                headerRow.className = 'grid grid-cols-12 gap-1.5 items-center text-center text-[11px] font-semibold text-slate-500 pb-1';
-                headerRow.innerHTML = '<div></div>' +
-                    Array.from({ length: COLS }, (_, i) => `<div>${i + 1}</div>`).join('') +
-                    '<div></div>';
-                container.appendChild(headerRow);
+                const header = document.createElement('div');
+                header.className = 'grid grid-cols-12 gap-1.5 items-center text-center text-[11px] font-semibold text-slate-500 pb-1';
+                header.innerHTML = '<div></div>' + Array.from({ length: COLS }, (_, i) => `<div>${i + 1}</div>`).join('') + '<div></div>';
+                container.appendChild(header);
 
-                // Rows A - H
                 for (let r = 0; r < ROWS; r++) {
-                    const rowChar = ROW_LABELS[r];
-                    const tier = getSeatTier(rowChar + '1');
-
+                    const rowChar = ROW_LABELS[r], tier = getSeatTier(rowChar);
                     const rowEl = document.createElement('div');
                     rowEl.className = 'grid grid-cols-12 gap-1.5 items-center';
-
-                    // Row Label Left
-                    const labelLeft = document.createElement('div');
-                    labelLeft.className = 'text-xs font-bold text-slate-400 text-center';
-                    labelLeft.textContent = rowChar;
-                    rowEl.appendChild(labelLeft);
-
-                    // 10 Seats
+                    const label = () => { const d = document.createElement('div'); d.className = 'text-xs font-bold text-slate-400 text-center'; d.textContent = rowChar; return d; };
+                    rowEl.appendChild(label());
                     for (let c = 1; c <= COLS; c++) {
-                        const seatCode = `${rowChar}${c}`;
-                        const isBooked = bookedSet.has(seatCode);
-                        const isSelected = state.selectedSeats.includes(seatCode);
-
+                        const code = `${rowChar}${c}`;
                         const btn = document.createElement('button');
                         btn.type = 'button';
-                        btn.dataset.seat = seatCode;
-                        btn.title = `${seatCode} — ${tier.name} (₹${tier.price})`;
-
-                        if (isBooked) {
+                        btn.dataset.seat = code;
+                        btn.title = `${code} — ${tier.name} (₹${tier.price})`;
+                        if (booked.has(code)) {
                             btn.disabled = true;
                             btn.className = 'seat-btn h-8 sm:h-9 rounded-lg bg-red-900/40 border border-red-500/40 text-red-400/80 text-[11px] font-semibold cursor-not-allowed flex items-center justify-center';
                             btn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-                        } else if (isSelected) {
+                        } else if (state.selectedSeats.includes(code)) {
                             btn.className = 'seat-btn h-8 sm:h-9 rounded-lg bg-amber-500 border border-amber-200 text-cinema-950 text-[11px] font-extrabold shadow-md shadow-amber-500/30 flex items-center justify-center';
-                            btn.textContent = seatCode;
+                            btn.textContent = code;
                         } else {
-                            const borderClass = tier.name === 'Silver'
-                                ? 'border-slate-400/50 hover:border-slate-200'
-                                : tier.name === 'Gold'
-                                    ? 'border-amber-400/50 hover:border-amber-300'
-                                    : 'border-purple-400/60 hover:border-purple-300';
-                            btn.className = `seat-btn h-8 sm:h-9 rounded-lg bg-cinema-800 border ${borderClass} text-slate-300 text-[10px] font-medium hover:bg-cinema-700 flex items-center justify-center`;
-                            btn.textContent = seatCode;
+                            const border = tier.name === 'Silver' ? 'border-slate-400/50 hover:border-slate-200' : tier.name === 'Gold' ? 'border-amber-400/50 hover:border-amber-300' : 'border-purple-400/60 hover:border-purple-300';
+                            btn.className = `seat-btn h-8 sm:h-9 rounded-lg bg-cinema-800 border ${border} text-slate-300 text-[10px] font-medium hover:bg-cinema-700 flex items-center justify-center`;
+                            btn.textContent = code;
                         }
-
-                        btn.addEventListener('click', () => toggleSeat(seatCode));
+                        btn.addEventListener('click', () => toggleSeat(code));
                         rowEl.appendChild(btn);
                     }
-
-                    // Row Label Right
-                    const labelRight = document.createElement('div');
-                    labelRight.className = 'text-xs font-bold text-slate-400 text-center';
-                    labelRight.textContent = rowChar;
-                    rowEl.appendChild(labelRight);
-
+                    rowEl.appendChild(label());
                     container.appendChild(rowEl);
                 }
             }
 
-            function toggleSeat(seatCode) {
-                const bookedSet = getBookedSeatsSet(state.selectedShowId);
-                if (bookedSet.has(seatCode)) {
-                    showToast(`Seat ${seatCode} is already booked!`, 'error');
-                    return;
+            function toggleSeat(code) {
+                if (getBookedSeatsSet(state.selectedShowId).has(code)) { showToast(`Seat ${code} is already booked!`, 'error'); return; }
+                const idx = state.selectedSeats.indexOf(code);
+                if (idx > -1) state.selectedSeats.splice(idx, 1);
+                else {
+                    if (state.selectedSeats.length >= MAX_SEATS_PER_BOOKING) { showToast(`Maximum ${MAX_SEATS_PER_BOOKING} seats allowed per booking.`, 'error'); return; }
+                    state.selectedSeats.push(code);
                 }
-                const idx = state.selectedSeats.indexOf(seatCode);
-                if (idx > -1) {
-                    state.selectedSeats.splice(idx, 1);
-                } else {
-                    if (state.selectedSeats.length >= MAX_SEATS_PER_BOOKING) {
-                        showToast(`Maximum ${MAX_SEATS_PER_BOOKING} seats allowed per booking.`, 'error');
-                        return;
-                    }
-                    state.selectedSeats.push(seatCode);
-                }
-                // Sort nicely (e.g., A1, A2, B4)
-                state.selectedSeats.sort((a, b) => {
-                    if (a[0] !== b[0]) return a[0].localeCompare(b[0]);
-                    return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
-                });
+                sortSeats(state.selectedSeats);
                 document.getElementById('booking-seat-error').classList.add('hidden');
-                renderSeatGrid();
-                renderBillSummary();
+                renderSeatGrid(); renderBillSummary();
             }
 
-            // ---------------- Manual Seat Entry Validation ----------------
+            // Quick seat entry: the C function validateSeatList() checks the codes
             document.getElementById('apply-manual-seats-btn').addEventListener('click', () => {
-                const input = document.getElementById('manual-seat-input').value.trim().toUpperCase();
+                const text = document.getElementById('manual-seat-input').value.trim();
                 const errorEl = document.getElementById('manual-seat-error');
                 errorEl.classList.add('hidden');
-
-                if (!input) {
-                    errorEl.textContent = 'Please enter at least one seat code (e.g. A1, B2).';
-                    errorEl.classList.remove('hidden');
-                    return;
-                }
-
-                const tokens = input.split(/[\s,]+/).filter(Boolean);
-                if (tokens.length > MAX_SEATS_PER_BOOKING) {
-                    errorEl.textContent = `You can book at most ${MAX_SEATS_PER_BOOKING} seats at once.`;
-                    errorEl.classList.remove('hidden');
-                    return;
-                }
-
-                const bookedSet = getBookedSeatsSet(state.selectedShowId);
-                const seen = new Set();
-                const validSeats = [];
-
-                for (const code of tokens) {
-                    const match = code.match(/^([A-H])(10|[1-9])$/);
-                    if (!match) {
-                        errorEl.textContent = `Invalid seat code "${code}". Valid range: A1 to H10.`;
-                        errorEl.classList.remove('hidden');
-                        return;
-                    }
-                    if (seen.has(code)) {
-                        errorEl.textContent = `Duplicate seat "${code}" entered twice in the same booking.`;
-                        errorEl.classList.remove('hidden');
-                        return;
-                    }
-                    if (bookedSet.has(code)) {
-                        errorEl.textContent = `Seat "${code}" is already booked for this show.`;
-                        errorEl.classList.remove('hidden');
-                        return;
-                    }
-                    seen.add(code);
-                    validSeats.push(code);
-                }
-
-                state.selectedSeats = validSeats.sort((a, b) => {
-                    if (a[0] !== b[0]) return a[0].localeCompare(b[0]);
-                    return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
-                });
+                if (!text) { errorEl.textContent = 'Please enter at least one seat code (e.g. A1, B2).'; errorEl.classList.remove('hidden'); return; }
+                const res = callC('api_bill', text, state.selectedShowId);
+                if (!res.ok) { errorEl.textContent = res.error; errorEl.classList.remove('hidden'); return; }
+                state.selectedSeats = sortSeats(res.seats);
                 document.getElementById('manual-seat-input').value = '';
-                showToast(`Selected ${validSeats.length} seat(s): ${state.selectedSeats.join(', ')}`, 'success');
-                renderSeatGrid();
-                renderBillSummary();
+                showToast(`Selected ${res.seats.length} seat(s): ${state.selectedSeats.join(', ')}`, 'success');
+                renderSeatGrid(); renderBillSummary();
             });
 
-            // ---------------- Render: Bill Summary ----------------
+            // ---------------- Live bill (calculateBill() in C) ----------------
             function renderBillSummary() {
-                const countBadge = document.getElementById('selected-count-badge');
-                const chipsContainer = document.getElementById('selected-seats-chips');
-
-                countBadge.textContent = `${state.selectedSeats.length} / ${MAX_SEATS_PER_BOOKING}`;
-
+                document.getElementById('selected-count-badge').textContent = `${state.selectedSeats.length} / ${MAX_SEATS_PER_BOOKING}`;
+                const chips = document.getElementById('selected-seats-chips');
+                let bill = { base: 0, gst: 0, total: 0 };
                 if (state.selectedSeats.length === 0) {
-                    chipsContainer.innerHTML = '<span class="text-xs text-slate-500 italic">Click seats on the grid to select...</span>';
+                    chips.innerHTML = '<span class="text-xs text-slate-500 italic">Click seats on the grid to select...</span>';
                 } else {
-                    chipsContainer.innerHTML = state.selectedSeats.map(code => {
-                        const tier = getSeatTier(code);
-                        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-semibold">
-                            ${code} <span class="text-[10px] opacity-75">₹${tier.price}</span>
-                        </span>`;
-                    }).join('');
+                    chips.innerHTML = state.selectedSeats.map(code => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-semibold">${code} <span class="text-[10px] opacity-75">₹${getSeatTier(code).price}</span></span>`).join('');
+                    const res = callC('api_bill', state.selectedSeats.join(','), state.selectedShowId);
+                    if (res.ok) bill = res;
                 }
-
-                const { base, gst, total } = calculateBill(state.selectedSeats);
-                document.getElementById('bill-base').textContent = formatINR(base);
-                document.getElementById('bill-gst').textContent = formatINR(gst);
-                document.getElementById('bill-total').textContent = formatINR(total);
+                document.getElementById('bill-base').textContent = money(bill.base);
+                document.getElementById('bill-gst').textContent = money(bill.gst);
+                document.getElementById('bill-total').textContent = money(bill.total);
             }
 
-            // ---------------- Submit Booking Form ----------------
-            document.getElementById('booking-form').addEventListener('submit', (e) => {
+            // ---------------- Book (bookTickets() in C) ----------------
+            document.getElementById('booking-form').addEventListener('submit', e => {
                 e.preventDefault();
-
-                const nameInput = document.getElementById('customer-name');
-                const phoneInput = document.getElementById('customer-phone');
-                const nameErr = document.getElementById('name-error');
-                const phoneErr = document.getElementById('phone-error');
-                const seatErr = document.getElementById('booking-seat-error');
-
-                nameErr.classList.add('hidden');
-                phoneErr.classList.add('hidden');
-                seatErr.classList.add('hidden');
-
+                const nameInput = document.getElementById('customer-name'), phoneInput = document.getElementById('customer-phone');
+                const nameErr = document.getElementById('name-error'), phoneErr = document.getElementById('phone-error'), seatErr = document.getElementById('booking-seat-error');
+                [nameErr, phoneErr, seatErr].forEach(el => el.classList.add('hidden'));
+                const name = nameInput.value.trim().replace(/\s+/g, ' '), phone = phoneInput.value.trim();
                 let valid = true;
-                const name = nameInput.value.trim();
-                const phone = phoneInput.value.trim();
-
-                if (state.selectedSeats.length === 0) {
-                    seatErr.textContent = 'Please select at least 1 seat before booking.';
-                    seatErr.classList.remove('hidden');
-                    valid = false;
-                }
-                if (!name) {
-                    nameErr.textContent = 'Customer name cannot be empty.';
-                    nameErr.classList.remove('hidden');
-                    valid = false;
-                }
-                if (!/^\d{10}$/.test(phone)) {
-                    phoneErr.textContent = 'Phone number must be strictly 10 numeric digits.';
-                    phoneErr.classList.remove('hidden');
-                    valid = false;
-                }
-
+                if (state.selectedSeats.length === 0) { seatErr.textContent = 'Please select at least 1 seat before booking.'; seatErr.classList.remove('hidden'); valid = false; }
+                writeInput(name);
+                if (!C.api_valid_name()) { nameErr.textContent = name ? 'Name is too long (max 39 characters).' : 'Customer name cannot be empty.'; nameErr.classList.remove('hidden'); valid = false; }
+                writeInput(phone);
+                if (!C.api_valid_phone()) { phoneErr.textContent = 'Phone number must be strictly 10 numeric digits.'; phoneErr.classList.remove('hidden'); valid = false; }
                 if (!valid) return;
 
-                // Final conflict check
-                const bookedSet = getBookedSeatsSet(state.selectedShowId);
-                for (const s of state.selectedSeats) {
-                    if (bookedSet.has(s)) {
-                        showToast(`Seat ${s} was already booked! Please re-select.`, 'error');
-                        return;
-                    }
-                }
-
-                const show = SHOWS[state.selectedShowId];
-                const bill = calculateBill(state.selectedSeats);
-                const booking = {
-                    id: `BK${state.nextBookingNum++}`,
-                    showId: show.id,
-                    movie: show.movie,
-                    language: show.language,
-                    time: show.time,
-                    name,
-                    phone,
-                    seats: [...state.selectedSeats],
-                    basePrice: bill.base,
-                    gst: bill.gst,
-                    total: bill.total,
-                    status: 'ACTIVE',
-                    bookedAt: new Date().toLocaleString('en-IN')
-                };
-
-                state.bookings.unshift(booking);
-                state.selectedSeats = [];
-                state.lastBookedTicket = booking;
+                const res = callC('api_book', [state.selectedSeats.join(','), name, phone, new Date().toLocaleString('en-IN')].join('\n'), state.selectedShowId);
+                if (!res.ok) { showToast(res.error, 'error'); return; }
                 saveData();
-
-                nameInput.value = '';
-                phoneInput.value = '';
-
-                renderShowsGrid();
-                renderSeatGrid();
-                renderBillSummary();
-                renderPrintableTicket(booking);
-
-                showToast(`Booking ${booking.id} confirmed! Enjoy the movie.`, 'success');
+                refresh();
+                state.selectedSeats = [];
+                nameInput.value = ''; phoneInput.value = '';
+                renderShowsGrid(); renderSeatGrid(); renderBillSummary();
+                renderPrintableTicket(res.booking);
+                showToast(`Booking ${res.booking.id} confirmed! Enjoy the movie.`, 'success');
             });
 
-            // ---------------- Printable Ticket Builder ----------------
-            function buildTicketCardHTML(booking, showPrintId = false) {
-                const isCancelled = booking.status === 'CANCELLED';
-                const statusBadge = isCancelled
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">CANCELLED</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">CONFIRMED</span>`;
-
+            // ---------------- E-ticket ----------------
+            function buildTicketCardHTML(b, printable = false) {
+                const cancelled = b.status === 'CANCELLED';
+                const badge = cancelled
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">CANCELLED</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">CONFIRMED</span>';
                 return `
-                <div ${showPrintId ? 'id="printable-ticket-area"' : ''} class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 shadow-2xl overflow-hidden">
+                <div ${printable ? 'id="printable-ticket-area"' : ''} class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 shadow-2xl overflow-hidden">
                     <div class="flex items-start justify-between gap-3 mb-4">
                         <div>
                             <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold mb-0.5">CineMax Official E-Ticket</div>
-                            <h3 class="text-xl font-extrabold text-white">${booking.movie}</h3>
-                            <p class="text-xs text-slate-400">${booking.language} • ${booking.time}</p>
+                            <h3 class="text-xl font-extrabold text-white">${esc(b.movie)}</h3>
+                            <p class="text-xs text-slate-400">${esc(b.language)} • ${esc(b.time)}</p>
                         </div>
-                        <div class="text-right">
-                            ${statusBadge}
-                            <div class="text-sm font-mono font-bold text-amber-300 mt-1.5">${booking.id}</div>
-                        </div>
+                        <div class="text-right">${badge}<div class="text-sm font-mono font-bold text-amber-300 mt-1.5">${b.id}</div></div>
                     </div>
-
                     <div class="grid grid-cols-2 gap-3 text-xs bg-cinema-950/70 rounded-xl p-3.5 border border-cinema-700/60 mb-4">
-                        <div>
-                            <span class="text-slate-500 block">Customer Name</span>
-                            <span class="text-slate-100 font-semibold">${booking.name}</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block">Phone Number</span>
-                            <span class="text-slate-100 font-semibold">${booking.phone}</span>
-                        </div>
-                        <div class="col-span-2">
-                            <span class="text-slate-500 block">Seats (${booking.seats.length})</span>
-                            <span class="text-amber-300 font-bold tracking-wide">${booking.seats.join(', ')}</span>
-                        </div>
+                        <div><span class="text-slate-500 block">Customer Name</span><span class="text-slate-100 font-semibold">${esc(b.name)}</span></div>
+                        <div><span class="text-slate-500 block">Phone Number</span><span class="text-slate-100 font-semibold">${esc(b.phone)}</span></div>
+                        <div class="col-span-2"><span class="text-slate-500 block">Seats (${b.seats.length})</span><span class="text-amber-300 font-bold tracking-wide">${b.seats.join(', ')}</span></div>
                     </div>
-
                     <div class="ticket-divider my-4"></div>
-
                     <div class="space-y-1.5 text-sm">
-                        <div class="flex justify-between text-slate-400">
-                            <span>Base Price</span>
-                            <span class="text-slate-200">${formatINR(booking.basePrice)}</span>
-                        </div>
-                        <div class="flex justify-between text-slate-400">
-                            <span>GST (18%)</span>
-                            <span class="text-slate-200">${formatINR(booking.gst)}</span>
-                        </div>
-                        <div class="flex justify-between font-bold text-base pt-2 border-t border-cinema-700/60">
-                            <span class="text-white">Total Paid</span>
-                            <span class="text-amber-400">${formatINR(booking.total)}</span>
-                        </div>
-                        ${isCancelled ? `
-                        <div class="flex justify-between text-xs text-red-300 pt-1">
-                            <span>Cancellation Charge (10%)</span>
-                            <span>-${formatINR(booking.cancelCharge || booking.total * CANCEL_FEE_RATE)}</span>
-                        </div>
-                        <div class="flex justify-between text-xs text-emerald-300 font-semibold">
-                            <span>Refunded Amount</span>
-                            <span>${formatINR(booking.refundAmount || booking.total * (1 - CANCEL_FEE_RATE))}</span>
-                        </div>` : ''}
+                        <div class="flex justify-between text-slate-400"><span>Base Price</span><span class="text-slate-200">${money(b.basePrice)}</span></div>
+                        <div class="flex justify-between text-slate-400"><span>GST (18%)</span><span class="text-slate-200">${money(b.gst)}</span></div>
+                        <div class="flex justify-between font-bold text-base pt-2 border-t border-cinema-700/60"><span class="text-white">Total Paid</span><span class="text-amber-400">${money(b.total)}</span></div>
+                        ${cancelled ? `
+                        <div class="flex justify-between text-xs text-red-300 pt-1"><span>Cancellation Charge (10%)</span><span>-${money(b.cancelCharge)}</span></div>
+                        <div class="flex justify-between text-xs text-emerald-300 font-semibold"><span>Refunded Amount</span><span>${money(b.refundAmount)}</span></div>` : ''}
                     </div>
-
                     <div class="no-print mt-5 pt-4 border-t border-cinema-700/60 flex flex-wrap gap-2 justify-between items-center">
-                        <span class="text-[11px] text-slate-500">${booking.bookedAt}</span>
+                        <span class="text-[11px] text-slate-500">${esc(b.bookedAt)}</span>
                         <div class="flex gap-2">
-                            <button type="button" onclick="window.printTicket('${booking.id}')" class="px-3.5 py-1.5 rounded-lg bg-cinema-700 hover:bg-cinema-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-print"></i> Print Ticket
-                            </button>
-                            ${!isCancelled ? `
-                            <button type="button" onclick="window.jumpToCancel('${booking.id}')" class="px-3.5 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900/80 border border-red-500/40 text-red-300 text-xs font-semibold transition">
-                                Cancel
-                            </button>` : ''}
+                            <button type="button" data-print="${b.id}" class="px-3.5 py-1.5 rounded-lg bg-cinema-700 hover:bg-cinema-600 text-white text-xs font-semibold transition flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print Ticket</button>
+                            ${!cancelled ? `<button type="button" data-cancel="${b.id}" class="px-3.5 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900/80 border border-red-500/40 text-red-300 text-xs font-semibold transition">Cancel</button>` : ''}
                         </div>
                     </div>
                 </div>`;
             }
-
-            function renderPrintableTicket(booking) {
+            function renderPrintableTicket(b) {
                 const container = document.getElementById('latest-ticket-container');
                 container.classList.remove('hidden');
-                container.innerHTML = buildTicketCardHTML(booking, true);
+                container.innerHTML = buildTicketCardHTML(b, true);
                 container.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-
-            window.printTicket = function (id) {
-                const booking = state.bookings.find(b => b.id === id);
-                if (!booking) return;
-                const container = document.getElementById('latest-ticket-container');
-                container.innerHTML = buildTicketCardHTML(booking, true);
-                container.classList.remove('hidden');
-                setTimeout(() => window.print(), 100);
-            };
-
-            window.jumpToCancel = function (id) {
-                switchTab('cancel');
-                document.getElementById('cancel-id-input').value = id;
-                lookupCancelBooking(id);
-            };
-
-            // ---------------- Tab 2: Find Ticket ----------------
-            document.getElementById('find-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const query = document.getElementById('find-query').value.trim().toUpperCase();
-                const resultsContainer = document.getElementById('find-results');
-
-                if (!query) {
-                    resultsContainer.innerHTML = `<div class="text-center text-sm text-amber-300 bg-cinema-900 border border-cinema-700 rounded-xl p-6">Please enter a Booking ID or 10-digit phone number.</div>`;
-                    return;
+            document.addEventListener('click', e => {
+                const p = e.target.closest('[data-print]'), c = e.target.closest('[data-cancel]');
+                if (p) {
+                    const b = state.bookings.find(x => x.id === p.dataset.print);
+                    if (!b) return;
+                    const container = document.getElementById('latest-ticket-container');
+                    container.innerHTML = buildTicketCardHTML(b, true);
+                    container.classList.remove('hidden');
+                    setTimeout(() => window.print(), 100);
                 }
-
-                const matches = state.bookings.filter(b =>
-                    b.id.toUpperCase() === query || b.phone === query
-                );
-
-                if (matches.length === 0) {
-                    resultsContainer.innerHTML = `
-                        <div class="text-center bg-cinema-900 border border-cinema-700 rounded-2xl p-8">
-                            <i class="fa-solid fa-ticket-simple text-3xl text-slate-600 mb-2"></i>
-                            <p class="text-sm text-slate-300 font-medium">No bookings found for "${query}".</p>
-                            <p class="text-xs text-slate-500 mt-1">Double-check the Booking ID (e.g. BK1001) or phone number.</p>
-                        </div>`;
-                    return;
+                if (c) {
+                    switchTab('cancel');
+                    document.getElementById('cancel-id-input').value = c.dataset.cancel;
+                    lookupCancelBooking(c.dataset.cancel);
                 }
-
-                resultsContainer.innerHTML = matches.map(b => buildTicketCardHTML(b, false)).join('');
             });
 
-            // ---------------- Tab 3: Cancel Booking ----------------
-            function lookupCancelBooking(rawId) {
-                const id = rawId.trim().toUpperCase();
+            // ---------------- Find ticket (search loop in C) ----------------
+            document.getElementById('find-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const query = document.getElementById('find-query').value.trim().toUpperCase();
+                const out = document.getElementById('find-results');
+                if (!query) { out.innerHTML = '<div class="text-center text-sm text-amber-300 bg-cinema-900 border border-cinema-700 rounded-xl p-6">Please enter a Booking ID or 10-digit phone number.</div>'; return; }
+                const res = callC('api_find', query);
+                if (res.results.length === 0) {
+                    out.innerHTML = `<div class="text-center bg-cinema-900 border border-cinema-700 rounded-2xl p-8"><i class="fa-solid fa-ticket-simple text-3xl text-slate-600 mb-2"></i><p class="text-sm text-slate-300 font-medium">No bookings found for "${esc(query)}".</p><p class="text-xs text-slate-500 mt-1">Double-check the Booking ID (e.g. BK1001) or phone number.</p></div>`;
+                    return;
+                }
+                out.innerHTML = res.results.map(b => buildTicketCardHTML(b)).join('');
+            });
+
+            // ---------------- Cancel (cancelBooking() in C) ----------------
+            function lookupCancelBooking(raw) {
+                const id = raw.trim().toUpperCase();
                 const container = document.getElementById('cancel-preview-container');
-
-                if (!id) {
-                    container.innerHTML = '';
+                if (!id) { container.innerHTML = ''; return; }
+                const res = callC('api_get', id);
+                if (!res.ok) { container.innerHTML = `<div class="bg-cinema-900 border border-red-500/40 rounded-2xl p-6 text-center text-sm text-red-300">Booking ID <strong>${esc(id)}</strong> not found.</div>`; return; }
+                const b = res.booking;
+                if (b.status === 'CANCELLED') {
+                    container.innerHTML = `<div class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-200">Booking <strong>${b.id}</strong> has already been cancelled. Refunded ${money(b.refundAmount)}.</div>`;
                     return;
                 }
-
-                const booking = state.bookings.find(b => b.id.toUpperCase() === id);
-                if (!booking) {
-                    container.innerHTML = `<div class="bg-cinema-900 border border-red-500/40 rounded-2xl p-6 text-center text-sm text-red-300">Booking ID <strong>${id}</strong> not found.</div>`;
-                    return;
-                }
-
-                if (booking.status === 'CANCELLED') {
-                    container.innerHTML = `<div class="bg-cinema-900 border border-amber-500/40 rounded-2xl p-6 text-center text-sm text-amber-200">Booking <strong>${booking.id}</strong> has already been cancelled.</div>`;
-                    return;
-                }
-
-                const charge = booking.total * CANCEL_FEE_RATE;
-                const refund = booking.total - charge;
-
                 container.innerHTML = `
                 <div class="bg-cinema-900 border border-cinema-700/80 rounded-2xl p-6 shadow-xl space-y-5">
                     <div class="flex justify-between items-start">
-                        <div>
-                            <h3 class="text-lg font-bold text-white">${booking.movie} (${booking.language})</h3>
-                            <p class="text-xs text-slate-400">${booking.time} • Booking ID: <span class="text-amber-300 font-mono font-bold">${booking.id}</span></p>
-                        </div>
+                        <div><h3 class="text-lg font-bold text-white">${esc(b.movie)} (${esc(b.language)})</h3>
+                        <p class="text-xs text-slate-400">${esc(b.time)} • Booking ID: <span class="text-amber-300 font-mono font-bold">${b.id}</span></p></div>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">ACTIVE</span>
                     </div>
-
                     <div class="text-xs bg-cinema-950/70 rounded-xl p-3.5 border border-cinema-700/60 grid grid-cols-2 gap-2">
-                        <div><span class="text-slate-500">Customer:</span> <strong class="text-slate-200">${booking.name}</strong></div>
-                        <div><span class="text-slate-500">Phone:</span> <strong class="text-slate-200">${booking.phone}</strong></div>
-                        <div class="col-span-2"><span class="text-slate-500">Seats to free:</span> <strong class="text-amber-300">${booking.seats.join(', ')}</strong></div>
+                        <div><span class="text-slate-500">Customer:</span> <strong class="text-slate-200">${esc(b.name)}</strong></div>
+                        <div><span class="text-slate-500">Phone:</span> <strong class="text-slate-200">${esc(b.phone)}</strong></div>
+                        <div class="col-span-2"><span class="text-slate-500">Seats to free:</span> <strong class="text-amber-300">${b.seats.join(', ')}</strong></div>
                     </div>
-
                     <div class="space-y-2 text-sm border-t border-cinema-700/70 pt-4">
-                        <div class="flex justify-between text-slate-300">
-                            <span>Original Total Paid</span>
-                            <span class="font-semibold">${formatINR(booking.total)}</span>
-                        </div>
-                        <div class="flex justify-between text-red-400">
-                            <span>Cancellation Charge (10%)</span>
-                            <span class="font-semibold">- ${formatINR(charge)}</span>
-                        </div>
-                        <div class="flex justify-between items-center pt-2 border-t border-cinema-700/60">
-                            <span class="font-bold text-white">Net Refund Amount</span>
-                            <span class="text-xl font-extrabold text-emerald-400">${formatINR(refund)}</span>
-                        </div>
+                        <div class="flex justify-between text-slate-300"><span>Original Total Paid</span><span class="font-semibold">${money(b.total)}</span></div>
+                        <div class="flex justify-between text-red-400"><span>Cancellation Charge (10%)</span><span class="font-semibold">- ${money(res.charge)}</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-cinema-700/60"><span class="font-bold text-white">Net Refund Amount</span><span class="text-xl font-extrabold text-emerald-400">${money(res.refund)}</span></div>
                     </div>
-
-                    <button id="confirm-cancel-booking-btn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-ban"></i>
-                        Confirm Cancellation & Free Seats
-                    </button>
+                    <button id="confirm-cancel-booking-btn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"><i class="fa-solid fa-ban"></i> Confirm Cancellation & Free Seats</button>
                 </div>`;
-
                 document.getElementById('confirm-cancel-booking-btn').addEventListener('click', () => {
-                    booking.status = 'CANCELLED';
-                    booking.cancelCharge = charge;
-                    booking.refundAmount = refund;
+                    const r = callC('api_cancel', b.id);
+                    if (!r.ok) { showToast(r.error, 'error'); return; }
                     saveData();
-                    showToast(`Booking ${booking.id} cancelled. Refund: ${formatINR(refund)}`, 'success');
-                    lookupCancelBooking(booking.id);
-                    renderShowsGrid();
-                    renderSeatGrid();
+                    refresh();
+                    showToast(`Booking ${b.id} cancelled. Refund: ${money(r.booking.refundAmount)}`, 'success');
+                    lookupCancelBooking(b.id);
+                    renderShowsGrid(); renderSeatGrid();
                 });
             }
+            document.getElementById('cancel-lookup-form').addEventListener('submit', e => { e.preventDefault(); lookupCancelBooking(document.getElementById('cancel-id-input').value); });
 
-            document.getElementById('cancel-lookup-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                lookupCancelBooking(document.getElementById('cancel-id-input').value);
-            });
-
-            // ---------------- Tab 4: Admin Report ----------------
+            // ---------------- Admin report (computed in C) ----------------
             function renderAdminReport() {
-                const activeBookings = state.bookings.filter(b => b.status === 'ACTIVE');
-                const totalTickets = activeBookings.reduce((sum, b) => sum + b.seats.length, 0);
-                const totalCapacity = SHOWS.length * ROWS * COLS;
-                const overallOccupancy = totalCapacity ? (totalTickets / totalCapacity) * 100 : 0;
-                const totalCollection = activeBookings.reduce((sum, b) => sum + b.total, 0);
-
-                // KPI Cards
-                const kpiGrid = document.getElementById('admin-kpi-grid');
+                const r = callC('api_report');
                 const kpis = [
-                    { label: 'Total Tickets Sold', value: totalTickets, icon: 'fa-ticket', color: 'text-amber-400', bg: 'bg-amber-500/15' },
-                    { label: 'Overall Occupancy', value: `${overallOccupancy.toFixed(1)}%`, icon: 'fa-percent', color: 'text-emerald-400', bg: 'bg-emerald-500/15' },
-                    { label: 'Total Collection', value: formatINR(totalCollection), icon: 'fa-indian-rupee-sign', color: 'text-purple-400', bg: 'bg-purple-500/15' },
-                    { label: 'Active Bookings', value: activeBookings.length, icon: 'fa-receipt', color: 'text-sky-400', bg: 'bg-sky-500/15' }
+                    { label: 'Total Tickets Sold', value: r.tickets, icon: 'fa-ticket', color: 'text-amber-400', bg: 'bg-amber-500/15' },
+                    { label: 'Overall Occupancy', value: `${(r.occupancyX10 / 10).toFixed(1)}%`, icon: 'fa-percent', color: 'text-emerald-400', bg: 'bg-emerald-500/15' },
+                    { label: 'Total Collection', value: money(r.collection), icon: 'fa-indian-rupee-sign', color: 'text-purple-400', bg: 'bg-purple-500/15' },
+                    { label: 'Active Bookings', value: r.activeBookings, icon: 'fa-receipt', color: 'text-sky-400', bg: 'bg-sky-500/15' }
                 ];
-
-                kpiGrid.innerHTML = kpis.map(k => `
+                document.getElementById('admin-kpi-grid').innerHTML = kpis.map(k => `
                     <div class="bg-cinema-900 border border-cinema-700/80 rounded-2xl p-5 flex items-center gap-4 shadow-lg">
-                        <div class="w-12 h-12 rounded-xl ${k.bg} ${k.color} flex items-center justify-center text-xl">
-                            <i class="fa-solid ${k.icon}"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-400 font-medium">${k.label}</div>
-                            <div class="text-2xl font-extrabold text-white mt-0.5">${k.value}</div>
-                        </div>
-                    </div>
-                `).join('');
-
-                // Table Rows
-                const tbody = document.getElementById('admin-report-tbody');
-                tbody.innerHTML = SHOWS.map(show => {
-                    const showBookings = activeBookings.filter(b => b.showId === show.id);
-                    const sold = showBookings.reduce((s, b) => s + b.seats.length, 0);
-                    const available = (ROWS * COLS) - sold;
-                    const occ = (sold / (ROWS * COLS)) * 100;
-                    const collection = showBookings.reduce((s, b) => s + b.total, 0);
-
-                    return `
-                        <tr class="hover:bg-cinema-800/40 transition">
-                            <td class="px-5 py-4 font-semibold text-white">${show.movie}</td>
-                            <td class="px-4 py-4 text-slate-300">${show.language}</td>
-                            <td class="px-4 py-4 text-slate-300">${show.time}</td>
-                            <td class="px-4 py-4 text-center font-bold text-amber-300">${sold}</td>
-                            <td class="px-4 py-4 text-center text-slate-300">${available}</td>
-                            <td class="px-5 py-4 min-w-[160px]">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="flex-1 h-2 bg-cinema-950 rounded-full overflow-hidden">
-                                        <div class="h-full rounded-full ${occ >= 75 ? 'bg-emerald-400' : occ >= 40 ? 'bg-amber-400' : 'bg-sky-400'}" style="width: ${occ}%"></div>
-                                    </div>
-                                    <span class="text-xs font-semibold text-slate-300 w-10 text-right">${occ.toFixed(0)}%</span>
-                                </div>
-                            </td>
-                            <td class="px-5 py-4 text-right font-bold text-white">${formatINR(collection)}</td>
-                        </tr>
-                    `;
+                        <div class="w-12 h-12 rounded-xl ${k.bg} ${k.color} flex items-center justify-center text-xl"><i class="fa-solid ${k.icon}"></i></div>
+                        <div><div class="text-xs text-slate-400 font-medium">${k.label}</div><div class="text-2xl font-extrabold text-white mt-0.5">${k.value}</div></div>
+                    </div>`).join('');
+                document.getElementById('admin-report-tbody').innerHTML = state.shows.map((show, i) => {
+                    const s = r.shows[i], occ = s.occupancyX10 / 10;
+                    return `<tr class="hover:bg-cinema-800/40 transition">
+                        <td class="px-5 py-4 font-semibold text-white">${esc(show.movie)}</td>
+                        <td class="px-4 py-4 text-slate-300">${esc(show.language)}</td>
+                        <td class="px-4 py-4 text-slate-300">${esc(show.time)}</td>
+                        <td class="px-4 py-4 text-center font-bold text-amber-300">${s.sold}</td>
+                        <td class="px-4 py-4 text-center text-slate-300">${s.available}</td>
+                        <td class="px-5 py-4 min-w-[160px]"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-cinema-950 rounded-full overflow-hidden"><div class="h-full rounded-full ${occ >= 75 ? 'bg-emerald-400' : occ >= 40 ? 'bg-amber-400' : 'bg-sky-400'}" style="width: ${occ}%"></div></div><span class="text-xs font-semibold text-slate-300 w-12 text-right">${occ.toFixed(1)}%</span></div></td>
+                        <td class="px-5 py-4 text-right font-bold text-white">${money(s.collection)}</td>
+                    </tr>`;
                 }).join('');
             }
-
-            // Reset All Data
             document.getElementById('reset-data-btn').addEventListener('click', () => {
-                openConfirmModal(
-                    'Reset All Bookings?',
-                    'This will permanently clear all saved bookings in bookings.dat (localStorage) and reset all 480 seats to available.',
-                    () => {
-                        state.bookings = [];
-                        state.nextBookingNum = 1001;
-                        state.selectedSeats = [];
-                        saveData();
-                        document.getElementById('latest-ticket-container').classList.add('hidden');
-                        renderAdminReport();
-                        renderShowsGrid();
-                        renderSeatGrid();
-                        renderBillSummary();
-                        showToast('All bookings cleared. System reset.', 'info');
-                    },
-                    'Yes, Reset'
-                );
+                openConfirmModal('Reset All Bookings?', 'This will permanently clear all saved bookings in bookings.dat and reset all 480 seats to available.', () => {
+                    C.api_reset();
+                    saveData();
+                    refresh();
+                    state.selectedSeats = [];
+                    document.getElementById('latest-ticket-container').classList.add('hidden');
+                    renderAdminReport(); renderShowsGrid(); renderSeatGrid(); renderBillSummary();
+                    showToast('All bookings cleared. System reset.', 'info');
+                }, 'Yes, Reset');
             });
 
-            // ---------------- Init ----------------
+            // ---------------- Start ----------------
             loadData();
-            renderShowsGrid();
-            renderSeatGrid();
-            renderBillSummary();
-        })();
+            refresh();
+            renderShowsGrid(); renderSeatGrid(); renderBillSummary();
+        })().catch(err => {
+            document.body.insertAdjacentHTML('afterbegin', '<div style="padding:16px;background:#7f1d1d;color:#fff;font-family:sans-serif">Could not start the C engine (WebAssembly): ' + String(err) + '</div>');
+        });
     </script>
 </body>
 </html>
